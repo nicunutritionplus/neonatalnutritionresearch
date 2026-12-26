@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>My habit program</title>
-<meta name="claude:search" content="An eight-week habit-building program and study companion to the ideas in Atomic Habits by James Clear. Track daily habits and watch a glass jar fill with marbles, work through weekly steps, fill in worksheets, look up key ideas with everyday examples about health, home, money and learning, find fixes when stuck, and write a weekly review. Entries save to the device or to an account, with a backup code to move them. Bright yellow with a drawn marble jar. Also a habit tracker, workbook or habit journal.">
+<meta name="claude:search" content="An eight-week habit-building program and study companion to the ideas in Atomic Habits by James Clear. Track daily habits and watch a glass jar fill with marbles, work through weekly steps, read eight illustrated chapters of stories and analogies, fill in worksheets, look up key ideas with everyday examples about health, home, money and learning, find fixes when stuck, and write a weekly review. Entries save to the device or to an account, with a backup code to move them. Bright yellow with a drawn marble jar. Also a habit tracker, workbook or habit journal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
 <style>
@@ -14,15 +14,15 @@ h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:28px}h3{font-size
 p{margin:.5em 0;max-width:68ch}ul,ol{margin:.5em 0;padding-inline-start:1.3em}li{margin:.25em 0;max-width:68ch}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 .sun{background:var(--sun);color:var(--on)}
-nav{background:var(--on);overflow-x:auto;display:flex;gap:4px;padding:6px max(5vw,8px)}
-nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px}
-nav a[aria-current]{background:#ffd02e;color:#201b2a}
+body>nav{background:var(--on);overflow-x:auto;display:flex;gap:4px;padding:6px max(5vw,8px)}
+body>nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px}
+body>nav a[aria-current]{background:#ffd02e;color:#201b2a}
 button,input,textarea,select{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid currentColor;background:none;font-weight:600;cursor:pointer}
 button.main{background:var(--act);color:var(--onact);border-color:transparent}
 .sun button.main{background:var(--on);color:#fff}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--act);outline-offset:2px}.sun :focus-visible{outline-color:#201b2a}nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}.sun :focus-visible{outline-color:#201b2a}body>nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
 input:not([type=checkbox],[type=radio]),textarea,select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:84px;resize:vertical;field-sizing:content}
 label{display:block;font-weight:600}label small,.mute{color:var(--mute);font-weight:400}small{font-size:14px}
@@ -60,9 +60,14 @@ output{font:800 34px/1.1 Gabarito,sans-serif;display:block}
 input[type=range]{padding:0!important;border:0!important;accent-color:var(--act)}
 @media(max-width:820px){.laws{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hero,.split,.week{grid-template-columns:minmax(0,1fr)}.week{gap:8px}.hero{gap:12px}.hero svg{max-height:290px}.laws{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+.reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px}nav.toc{background:none;display:block;padding:0;overflow:visible}nav.toc h2{font-size:20px}nav.toc a{color:var(--act);min-height:0;text-decoration:underline}nav.toc a[aria-current]{background:none;color:inherit;font-weight:700;text-decoration:none}nav.toc small{display:block;color:var(--mute);line-height:1.35}nav.toc li{margin:10px 0}
+#chapters{font-size:18px;line-height:1.65}#chapters h2{font-size:clamp(30px,4vw,42px)}#chapters h3{margin-top:1.5em;font-size:22px}#chapters p{margin:.8em 0}#chapters .law h3,.ana h3{margin-top:0}.kind{font-weight:700;color:var(--act)}
+.ana{background:var(--sun);color:var(--on);border-radius:16px;padding:20px 24px;margin:28px 0;max-width:720px}#chapters .law{margin:28px 0;max-width:720px}figure{margin:28px 0;max-width:520px}figure svg{width:100%;display:block}figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+.deep li{margin:12px 0}.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1.5px solid;text-decoration:none}.btn.on{background:var(--act);color:var(--onact)}
+@media(max-width:820px){.reader{grid-template-columns:minmax(0,1fr);gap:28px}}
 .law.task{padding:20px;align-items:flex-start}.law:has(input:checked){outline:3px solid var(--act)}
 </style></head><body>
-<nav aria-label="Sections"><a href="#today">Today</a><a href="#program">Program</a><a href="#worksheets">Worksheets</a><a href="#ideas">Key ideas</a><a href="#stuck">I'm stuck</a><a href="#review">Weekly review</a><a href="#saving">Saving and backup</a></nav>
+<nav aria-label="Sections"><a href="#today">Today</a><a href="#program">Program</a><a href="#reading">Reading</a><a href="#worksheets">Worksheets</a><a href="#ideas">Key ideas</a><a href="#stuck">I'm stuck</a><a href="#review">Weekly review</a><a href="#saving">Saving and backup</a></nav>
 <main>
 <section id="v-today">
  <div class="band sun"><div class="in hero"><div>
@@ -74,13 +79,14 @@ input[type=range]{padding:0!important;border:0!important;accent-color:var(--act)
  <div class="band"><div class="in"><h2>Your habits</h2><div id="habits"></div></div></div>
 </section>
 <section id="v-program" hidden><div class="band sun"><div class="in"><h1>Eight weeks, one idea at a time</h1><p>Start with one habit and keep it through all eight weeks. Each week changes how that habit is set up, so it gets easier to repeat.</p><p><b id="progress"></b></p></div></div><div class="band"><div class="in" id="weeks"></div></div></section>
+<section id="v-reading" hidden><div class="band sun"><div class="in"><h1>Eight short stories that explain the ideas</h1><p>One chapter for each week of the program. Read them in order, or aloud at the table. Each story says whether it is true, traditional or made up, and each chapter ends with links to real stories and research.</p></div></div><div class="band"><div class="in reader"><nav class="toc" aria-label="Chapters"><h2>Chapters</h2><ol id="toc"></ol></nav><div id="chapters"></div></div></div></section>
 <section id="v-worksheets" hidden><div class="band sun"><div class="in"><h1>Worksheets</h1><p>Open one and type. Your answers save as you go, and you can copy any sheet as text.</p></div></div><div class="band"><div class="in" id="sheets"></div></div></section>
 <section id="v-ideas" hidden><div class="band sun"><div class="in"><h1>A habit sticks when it is obvious, attractive, easy and satisfying</h1><p>To break a habit, turn each one around.</p></div></div>
  <div class="band"><div class="in"><div class="laws" id="laws"></div>
  <h2 style="margin-top:40px">What 1% a day adds up to</h2>
  <div class="split" style="margin-top:12px"><div><label for="days">Days: <span id="dn">365</span></label><input type="range" id="days" min="1" max="365" value="365"><p class="mute">This is arithmetic, not a forecast. The point is that direction matters more than today's position.</p></div>
  <div class="row" style="gap:32px"><div><output id="up"></output>1% better daily</div><div><output id="down"></output>1% worse daily</div></div></div>
- <h2 style="margin-top:40px">Every key idea, with an example</h2><p><label for="qi">Search ideas</label><input id="qi" type="search" placeholder="environment, identity, reward…"></p><div class="split" id="idealist"></div><p id="noidea" hidden>No idea matches that. Try a shorter word.</p></div></div></section>
+ <h2 style="margin-top:40px">Every key idea, with an analogy and an example</h2><p><label for="qi">Search ideas</label><input id="qi" type="search" placeholder="environment, identity, reward…"></p><div class="split" id="idealist"></div><p id="noidea" hidden>No idea matches that. Try a shorter word.</p></div></div></section>
 <section id="v-stuck" hidden><div class="band sun"><div class="in"><h1>When a habit isn't working, change the setup</h1><p>Find the sentence that sounds like you. Each one has a likely cause and something to do today.</p></div></div><div class="band"><div class="in"><p><label for="qs">Search problems</label><input id="qs" type="search" placeholder="tired, forget, bored, phone…"></p><div id="stucklist"></div><p id="nostuck" hidden>Nothing matches that. Try a shorter word.</p></div></div></section>
 <section id="v-review" hidden><div class="band sun"><div class="in"><h1>Weekly review</h1><p>Ten minutes, once a week. Change one thing, then run it for another week.</p></div></div><div class="band"><div class="in split"><form id="rf"><h2 id="rt">This week</h2><div class="fields" id="rfields"></div><div class="row"><button class="main" id="rsave" disabled>Save review</button><button type="button" id="rcancel" hidden>Cancel editing</button></div></form><div><h2>Past reviews</h2><div id="past"></div></div></div></div></section>
 <section id="v-saving" hidden><div class="band sun"><div class="in"><h1>Choose where your entries live</h1><p id="where"></p></div></div><div class="band"><div class="in">
@@ -191,6 +197,146 @@ const PRE=[
 ['Lights out on time',['Start winding down at 10 p.m.','I am a rested person','After I brush my teeth','A novel I enjoy','Put the phone on its charger','A slow, easy morning']]];
 const RF=[['well','What went well?'],['bad','What didn\'t?'],['learn','What did I learn about my cues, energy or surroundings?'],['vote','Did my week look like the person I want to be?'],['tweak','The one change I will test next week']];
 
+/* reader: s = story label, h = heading, p = paragraph, a = analogy, f = figure, t = try, q = questions, c = sources */
+const READ=[
+['The popcorn pot','Why small actions matter before you can see them working',[
+['s','A made-up story'],
+['p','Two neighbors, Rosa and Dennis, decide on the same January morning to get fit. Dennis sets a goal: lose twenty pounds by April. He buys the shoes, clears his evenings and runs until his knees ache. Rosa decides something quieter. "I\'m going to be a person who walks after dinner," she says, and that night she walks to the corner and back.'],
+['p','By February, Dennis is ahead by every measure. By March he has a cold, a busy week and a scale that won\'t move. The goal now feels like a verdict, so he stops looking at it. Rosa has a cold that month too. She walks to the end of the driveway in her robe, laughs at herself and goes back in. It hardly counts as exercise. It counts completely as being someone who walks after dinner.'],
+['p','In June, a friend asks Rosa how she stays motivated. The question puzzles her. She isn\'t chasing anything. It\'s just what she does.'],
+['h','What the story shows'],
+['p','Dennis had a <b>goal</b>. Rosa had a <b>system</b>, which is the thing you do again and again, and an <b>identity</b>, which is what you believe about yourself. A goal tells you where to point. It gives no instructions for a wet Tuesday. A system does, and an identity makes the system feel natural.'],
+['p','Identity sounds grand, but it is built from evidence. If you cook at home on four nights, you have four pieces of evidence that you are someone who cooks. No single dinner proves it, just as no single vote decides an election. The pile does the convincing.'],
+['a','Heat a pot of popcorn. For the first few minutes nothing happens. The kernels look exactly as they did in the bag, and a person who judged by looks alone would turn off the stove. Yet every second of heat is being stored. Then one kernel pops, then ten, then all of them. The last few seconds didn\'t make the popcorn. All the quiet heat did.'],
+['f','pop'],
+['h','A common misunderstanding'],
+['p','"One percent better every day" is a way of thinking, not a measurement. Nobody can be 37 times better at parenting by next December. The useful part is direction. Small actions repeated in the same direction pull people apart over the years, and the gap is invisible for longer than we expect.'],
+['t','Finish this sentence aloud at dinner: "I\'m the kind of person who…" Then name one thing you did this week, however small, that proves it.'],
+['q',['Whose approach is more like yours, Rosa\'s or Dennis\'s? When has each one worked for you?','What are you "heating" right now that hasn\'t popped yet?']],
+['c',[["How small wins unleash creativity", "https://hbswk.hbs.edu/item/6685.html", "Harvard Business School. Daily diaries from 238 employees show how much small, visible progress matters to motivation."]]]]],
+['The gorilla in the room','Why you can\'t change what you don\'t notice',[
+['s','A true story'],
+['p','In a well-known psychology experiment, people watched a short video of players passing basketballs. Their task was to count the passes. Partway through, a person in a gorilla suit walked into the middle of the game. Afterwards, the researchers asked whether anyone had seen anything unusual. About half had not noticed the gorilla.'],
+['p','Their eyes were fine. Their attention was busy. We only see part of what is in front of us, and that includes our own behavior.'],
+['h','The gorillas in your kitchen'],
+['p','Think of what you did in the first fifteen minutes after waking. Did you reach for your phone? Which app opened first? Did you decide to open it? Most people have to stop and reconstruct it. A repeated action gets handed over to autopilot, which is a gift. You would be exhausted by breakfast if you had to think through every step of tying your shoes. The price is that unhelpful routines get the same invisibility as helpful ones.'],
+['p','That is why this program asks you to <b>watch before you fix</b>. The scorecard isn\'t a report card. Think of it as turning on a light in a room you walk through every day.'],
+['h','The four beats of a habit'],
+['p','Every habit follows the same rhythm. A <b>cue</b> catches your attention. A <b>craving</b> follows, which is a wish to feel different. Then comes the <b>response</b>, the thing you do. Last is the <b>reward</b>, which teaches your brain whether to bother next time.'],
+['f','loop'],
+['p','Take a made-up teenager, Leo, who snacks every day at four. He assumes he\'s hungry. He watches himself for a week and sees the pattern: homework gets hard (cue), he wants a break (craving), he goes to the kitchen (response) and his mind rests (reward). The biscuit was almost beside the point. When he starts taking a five-minute walk with the dog at four, the snacking fades, because the same wish is being met.'],
+['a','A habit is like a song you know by heart. Hear the first two notes and the rest plays by itself. You can\'t easily stop a song halfway through the chorus. It\'s much easier to notice the first notes and change the station.'],
+['t','Pick one routine you do without thinking. Next time, say each step out loud as if you were a sports commentator. Children are very good at this game.'],
+['q',['Which habit would the people you live with say you have, that you might not list yourself?','For one unhelpful habit, what is the real wish underneath: rest, company, comfort, stimulation?']],
+['c',[["But did you see the gorilla?", "https://www.smithsonianmag.com/science-nature/but-did-you-see-the-gorilla-the-problem-with-inattentional-blindness-17339778/", "Smithsonian Magazine. One of the scientists behind the experiment tells the story himself."], ["Research on what we fail to notice", "https://www.apa.org/monitor/apr01/blindness", "American Psychological Association. A short summary, including the half who missed the gorilla."]]]]],
+['The piano behind the door','Why your home is quietly giving you instructions',[
+['s','A made-up story'],
+['p','The Okafors owned a piano that nobody played. It stood in the back room, lid closed, behind a door that stuck. Everyone meant to practice. Mr. Okafor blamed the children, the children blamed homework, and the piano was slowly buried under coats.'],
+['p','Then a leak in the back room forced them to roll the piano into the hallway between the kitchen and the stairs. It was in everyone\'s way. Someone left the lid up. Someone else left a songbook open. Within days, the youngest was picking out a tune while waiting for toast. A month later, there was music most evenings.'],
+['p','Nobody had become more disciplined. The piano had simply started asking.'],
+['h','What the story shows'],
+['p','We like to think we choose our actions and then go and do them. Often it\'s the other way round. We walk into a room and the room makes suggestions. A bowl of fruit on the table says "eat me." A television facing every chair says "watch me." <b>To change a habit, change what the room is saying.</b>'],
+['h','Give the habit an address'],
+['p','"I should read more" is like a letter with no address. It\'s sincere, and it never arrives. "After I get into bed, I will read one page" has a time, a place and a doorway into it. Attaching a new habit to an old one works so well because the old one already has an address. You brush your teeth every night without a reminder, so let it do the reminding.'],
+['a','Think of your day as a train that already runs on time. Waking, coffee, the school run, dinner and bed are its carriages. Building a separate engine for each new habit takes enormous energy. Coupling one small carriage to a train that is already moving takes almost none.'],
+['f','train'],
+['h','When the coupling fails'],
+['p','If a stacked habit keeps slipping, look at the hitch before you blame yourself. "After lunch" is vague, because lunch ends gradually. "After I put my plate in the sink" is a moment you can feel. The hitch also has to come round as often as the new habit. You can\'t attach a daily habit to something you do on Saturdays.'],
+['t','Stand in the doorway of one room and ask, "What is this room telling me to do?" Move one object to change the message.'],
+['q',['What is your "piano behind the door": something you want to do that your home hides from you?','Which carriage in your day is the most reliable?']],
+['c',[["Implementation intentions", "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions", "National Cancer Institute. A technical overview of planning when, where and how. It cites a review of 94 studies in which such plans helped people reach goals. The page is no longer updated."], ["Willpower doesn't work. This does.", "https://knowledge.wharton.upenn.edu/opinion/willpower-doesnt-work-this-does/", "Psychologist Angela Duckworth on arranging your surroundings instead of relying on willpower."]]]]],
+['The fence everyone wanted to paint','Why we do what looks good to us and to the people around us',[
+['s','From a classic novel'],
+['p','In Mark Twain\'s <i>The Adventures of Tom Sawyer</i>, Tom is ordered to whitewash a long fence on a beautiful Saturday. He is miserable, and he expects the other boys to tease him. So when the first one comes by, Tom doesn\'t complain. He steps back, studies his brushwork like an artist and hints that hardly any boy could be trusted with such a job.'],
+['p','Soon the boy is begging for a turn, and he trades his apple for it. Others follow. By the afternoon the fence has three coats, and Tom has a pile of treasures and has barely painted at all.'],
+['h','What the story shows'],
+['p','The fence never changed. The <b>meaning</b> of the fence changed. Painting went from a punishment to a privilege, and the wish to do it appeared from nowhere. Tom was being sly, but you can use the same trick on yourself honestly. "I have to cook" and "I get to feed people I love" describe the same onions.'],
+['p','Notice the second ingredient: once one boy wanted a turn, everyone did. We are social creatures. What our family, friends and neighbors do sets the line for what feels normal, and doing what feels normal takes very little effort. It\'s hard to be the only one in the house who doesn\'t bring a phone to the table. It\'s easy when no one does.'],
+['h','Pairing a chore with a treat'],
+['p','Researchers tested this at a university gym. Some people were given gripping audiobooks that they could listen to only while exercising. At first, they went to the gym 51% more often than the comparison group. Then the effect faded, and it more or less vanished after the Thanksgiving break. Both halves of that result are useful. Pairing works as a <b>starter</b>, and it needs restarting after holidays and interruptions.'],
+['a','Pairing is like giving a dog its medicine in a piece of cheese. The cheese doesn\'t change the medicine. It changes whether it goes down. But if the dog learns to get the cheese on its own, the trick stops working, so keep the treat for the task.'],
+['t','Choose one treat (a show, a podcast, a special tea) and make a rule: only during this chore. Then see how long you can keep the cheese away from the dog.'],
+['q',['Which chore in your home has the worst reputation? How would Tom Sawyer describe it?','Whose everyday habits have you picked up without meaning to?']],
+['c',[["Tom Sawyer, chapter 2", "https://twain.lib.virginia.edu/tomsawye/text/TS2.html", "University of Virginia Library. The whole fence scene, free to read and good aloud."], ["Using The Hunger Games to encourage healthier choices", "https://knowledge.wharton.upenn.edu/article/researchers-used-hunger-games-encourage-healthier-choices/", "Wharton. The story behind the gym audiobook study."], ["The gym audiobook study itself", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4381662/", "The full research paper, including how the effect faded."], ["A simple message saves water", "https://sparq.stanford.edu/solutions/simple-message-saves-water", "Stanford. Hotel guests reused towels more often when told that earlier guests in the same room had: 50% against 37%."]]]]],
+['The path across the grass','Why the easiest route wins, and how to use that',[
+['s','Something you can see in any park'],
+['p','Look for a place where the paved path turns a neat corner. Very often there will be a second path, a strip of bare earth cutting diagonally across the grass. No one designed it. No one voted for it. Hundreds of people each saved four seconds, and together they wore a road. Planners call these <b>desire paths</b>.'],
+['p','You can put up a sign that says "Keep off the grass." A wiser gardener paves the diagonal, or plants a hedge.'],
+['f','path'],
+['h','What the story shows'],
+['p','People aren\'t lazy so much as economical. Given two routes, we drift to the one that costs less. A sign relies on willpower, every day, from everyone. Paving and hedges work while nobody is thinking about them. Your habits are the same. <b>Pave</b> what you want: shoes by the door, vegetables already chopped. <b>Plant a hedge</b> in front of what you don\'t: the biscuits on the top shelf behind the rice.'],
+['h','How a path gets made'],
+['p','A path is worn by footsteps, not by weeks on a calendar. In one study, people tried to add a simple daily habit, such as a glass of water with lunch. It took 66 days on average to feel automatic, but the range was huge: as few as 18 days, and for some a predicted 254. Missing one day made no real difference. So "21 days to a new habit" isn\'t a rule, and being slower than a friend isn\'t a failure.'],
+['h','Why two minutes is enough'],
+['p','Imagine a man named Walt (made up) who wants to learn guitar. He plans an hour a night and manages it twice. Then he changes the plan: take the guitar off its stand and play one chord. Most nights he plays longer. Some nights he plays the chord and goes to bed. On both kinds of night he walked the path. A path that is walked every day stays open. An ambitious one walked twice grows over.'],
+['a','Starting is like pushing a stalled car. The first shove takes nearly all the strength, and once it rolls you can keep it going with one hand. The two-minute version is a way to make the car lighter for that first shove.'],
+['h','A common misunderstanding'],
+['p','The two-minute version isn\'t a trick to make you do the long one. If you secretly demand the hour, your mind learns that "one chord" is a lie and starts resisting that too. Stopping after two minutes has to be a real, respectable choice.'],
+['t','Time how long it takes you to <i>begin</i> your habit, from thinking of it to doing it. Remove one step tonight and time it again tomorrow.'],
+['q',['Where are the desire paths in your home: the chair where clothes land, the counter where mail piles up? Could you pave them with a hook or a basket?','What would count as "one chord" for your habit?']],
+['c',[["Least resistance: how desire paths can lead to better design", "https://99percentinvisible.org/article/least-resistance-desire-paths-can-lead-better-design/", "99% Invisible. How the paths form and what designers learn from them."], ["How long does it really take to form a habit?", "https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/", "Scientific American. Where the 21-day myth went wrong."], ["How to form a habit", "https://bps.org.uk/research-digest/how-form-habit", "British Psychological Society. How the 66-day study was done, and its limits."], ["The effect of missing a day", "https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit", "University College London. The university's own summary of that study."]]]]],
+['The garden and the vending machine','Why good habits need a reward today',[
+['s','A made-up story'],
+['p','Grandma Ines kept a vegetable garden, and her grandson Theo wanted one too. He planted carrots on Saturday. On Sunday he dug one up to see how it was doing. On Monday he dug up another. By the end of the week he had no carrots and a low opinion of gardening.'],
+['p','The next spring, Ines gave him a jar and a bag of dried beans. "Every time you water, drop one in," she said. The carrots grew at their own slow pace, out of sight. The beans went <i>plink</i> every single day. Theo watered all summer. Years later he admitted he had mostly done it for the plink.'],
+['h','What the story shows'],
+['p','A vending machine pays at once. A garden pays in months. Our brains grew up with vending-machine problems (food now, danger now), so the immediate result gets most of the vote. That creates an unfair contest. Bad habits often feel good now and cost later. Good habits often cost now and pay later.'],
+['p','You don\'t have to win that contest with character. Add a <b>plink</b>: a small, instant, harmless pleasure at the end of the good habit. That\'s what the marble jar on the Today page is for.'],
+['a','Think of a long car trip with children. "We\'ll be there in six hours" helps no one. "Let\'s count red trucks" gets you to the next town. The destination is why you\'re driving. The red trucks are how you get there.'],
+['h','When you miss a day'],
+['p','You will. Think of a dropped stitch in knitting. Pick it up in the next row and nobody will ever see it. Leave it for ten rows and the hole runs. The first miss is a stitch. The second one, in a row, is where the hole starts. That\'s the reason behind "never miss twice." It asks for a quick repair, not a perfect record.'],
+['h','When the beans take over'],
+['p','Suppose Theo had started watering five times a day to fill the jar. The beans would have been doing well and the carrots would have drowned. Any score can do this. A reading streak can push you to thin books, and a step count can have you pacing the kitchen at midnight instead of sleeping. When the number and the purpose disagree, side with the purpose.'],
+['t','Choose your plink. It should take seconds, happen right after the habit, and not undo it. A cake for exercising is a tug-of-war, but a hot shower or a marble isn\'t.'],
+['q',['Which of your good habits has no plink at all?','Have you ever fed a number and starved the thing it was meant to measure?']],
+['c',[["The secret to resolutions? Enjoy the pursuit", "https://www.news.cornell.edu/stories/2025/07/secret-resolutions-enjoy-pursuit-not-outcome", "Cornell Chronicle. Researchers followed 2,000 adults for a year. Those who enjoyed the activity kept their resolutions better."], ["A story about rats, nails and atrocities", "https://hackernoon.com/perverse-incentives-a-story-about-rats-nails-and-atrocities", "HackerNoon essay. What happens when people chase the number: rat bounties in Hanoi and a nail factory. Better for older readers."]]]]],
+['The sailor who asked to be tied up','Why strong people plan for weak moments',[
+['s','A Greek legend'],
+['p','In Homer\'s <i>Odyssey</i>, the hero must sail past the Sirens, whose song is so lovely that sailors steer toward it and die on the rocks. Odysseus wants to hear it and survive. So, while the sea is still quiet, he blocks his crew\'s ears with wax and has them tie him to the mast. He gives one more order: if I beg you to untie me, tie me tighter.'],
+['p','The song comes. He begs. They tie him tighter. They all sail on.'],
+['h','What the story shows'],
+['p','Odysseus was the bravest man aboard, and he didn\'t trust his bravery. He knew there would be two of him: the calm one on the quiet sea, and the other one near the rocks. He let the <b>calm one make the decision</b>. That is a commitment device. You do the same whenever you leave your cards at home, put the game console in the attic for exam week, or ask a friend to pick you up for the 7 a.m. swim.'],
+['p','His crew used a different tool. With wax in their ears, they had nothing to resist. When people seem to have iron willpower, look closely and you\'ll often find wax: they don\'t keep it in the house, don\'t follow the account, don\'t walk down that aisle.'],
+['a','Willpower is like a phone battery. It\'s useful, but you wouldn\'t run a refrigerator on it. For anything that has to work all day and night, plug it into the wall. Rules, distance and defaults are the wall socket.'],
+['h','The quiet power of a default'],
+['p','One American company changed how staff joined its retirement savings plan. Before, new employees had to sign up. Afterwards, they were enrolled automatically and could opt out. Among people with a similar, short time in the job, participation went from 37% to 86%. The same choices were available. Only the starting position moved. Ask of anything in your home: <b>what happens if nobody does anything?</b> Then try to make that answer a good one.'],
+['h','Breaking a habit is replacing it'],
+['p','A bad habit is usually doing a job. It calms, distracts or keeps you company. Remove it and leave the job unfilled, and something else will apply for the position. So a good plan has two halves: a hedge in front of the old habit, and a decent replacement already hired.'],
+['p','Some habits are more than habits. If something feels out of your control, or involves alcohol, drugs, gambling or harm to yourself, worksheets aren\'t the right tool on their own. A doctor or counselor is a stronger mast.'],
+['t','Name your Siren and the hour it sings. Then, right now, while the sea is quiet, do one thing that makes giving in take ten minutes longer.'],
+['q',['Who in your life would tie you tighter, kindly?','Which default in your home is working against you?']],
+['c',[["Situational strategies for self-control", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736542/", "A research paper that uses Odysseus and the mast to explain why changing the situation can beat resisting in the moment."], ["The power of suggestion", "https://www.nber.org/papers/w7682", "National Bureau of Economic Research. The automatic savings study, with the 37% and 86% figures."]]]]],
+['The bridge that is never finished','Why keeping a habit is its own skill',[
+['s','A true story'],
+['p','People like to say that painters on the Golden Gate Bridge start at one end, reach the other and begin again. It\'s a good tale, but it isn\'t what happens. According to the bridge\'s own staff, painting never stops, but the crew goes where it\'s needed. They look for corrosion in the salt air and fog, and treat the worst places first.'],
+['p','Nobody asks the painters when they will be done. Being looked after is simply part of being a bridge.'],
+['h','What the story shows'],
+['p','Once a habit is automatic, it\'s tempting to call it finished. But autopilot has a weakness: it repeats mistakes as faithfully as successes. Someone can drive for thirty years and get no better at parking. A <b>review</b> is your walk along the bridge. Don\'t repaint everything. Ask where the rust is this week, and start there.'],
+['h','Not too easy, not too hard'],
+['p','Imagine playing table tennis against a toddler, then against a champion. Both games are dull within minutes, for opposite reasons. The game you\'d play until dark is with someone about as good as you, or slightly better. Habits stay alive in the same place. When yours gets dull, raise it a little. When it gets discouraging, lower it a little.'],
+['f','band'],
+['h','The boring middle'],
+['p','Even a well-matched habit has gray weeks. Think of a baker (made up, but you\'ve met her) who opens at six every morning. Some days she loves dough. Some days it\'s just dough. The town gets bread on both. She doesn\'t wait to feel like it, and she doesn\'t think something is wrong when she doesn\'t. Boredom isn\'t a sign that the habit is broken. It\'s often a sign that it\'s built.'],
+['h','Choose your own soil, and don\'t become the pot'],
+['a','A fern in full sun struggles however hard it tries. In the shade it thrives without trying. Before you decide you lack discipline, check whether you\'ve been planting ferns in the desert. If running makes you miserable, maybe you\'re a swimmer, a dancer or a gardener.'],
+['p','One caution about identity, to finish where we began. "I am a runner" is a wonderful engine until the day of the knee injury. Then it can feel as if you\'ve disappeared. Hold the quality rather than the label: "I\'m someone who looks after my body and likes a challenge." A plant can move to a new pot, as long as it doesn\'t believe it <i>is</i> the pot.'],
+['t','In your weekly review, answer only one extra question: "Where is the rust?" Pick the single worst spot and give it one small coat of paint.'],
+['q',['Is your habit currently the toddler, the champion or the good match?','Take one label you\'re proud of. What quality is underneath it that would survive if the label went away?']],
+['c',[["Painting the bridge", "https://www.goldengate.org/bridge/bridge-maintenance/painting-the-bridge/", "Golden Gate Bridge District. The people who do it explain how the painting works."], ["The Golden Gate Bridge's accidental color", "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color", "NPR. Background on how the famous orange was chosen."]]]]]];
+/* one analogy per key idea, and the chapter that explains it */
+const LIKE=[['a plane that turns its nose a few degrees at takeoff and lands in a different city',1],['popcorn heating silently before the first pop',1],['a compass, which shows the way, against legs, which get you there',1],['a tree: outcomes are the leaves, routines the trunk, identity the roots',1],['a song that plays to the end once you hear the first two notes',2],['turning on the light before tidying the room',2],['reading a recipe step aloud so you don\'t add salt twice',2],['putting an address on a letter',3],['coupling a new carriage to a train that is already running',3],['painting one wall and suddenly noticing how shabby the others look',3],['a shop window: whatever is in front sells',3],['a football field and a library, where nobody has to tell you how to behave',3],['wax in the ears of Odysseus\'s crew, who had nothing to resist',7],['medicine tucked inside a piece of cheese',4],['a moving walkway: the crowd carries you along',4],['putting an old picture in a new frame',4],['studying a map all day without leaving the house',5],['footsteps wearing a path in grass, where the calendar does nothing',5],['water, which always finds the easiest way down',5],['pushing a stalled car: the first shove is the hard part',5],['a fork in the road, where one small turn chooses the next ten miles',5],['tying yourself to the mast while the sea is calm',7],['fixing a dripping tap once instead of emptying the bucket every day',7],['the plink of a bean in a jar while the carrots grow unseen',6],['pencil marks on a door frame that show a child growing',6],['picking up a dropped stitch before the hole runs',6],['polishing the speedometer while the car runs out of fuel',6],['a gym buddy waiting on the corner in the cold',7],['planting a fern in shade instead of full sun',8],['table tennis with someone about as good as you',8],['a baker who opens at six whether or not she loves dough today',8],['bridge painters who go where the rust is',8],['a plant that can move to a new pot',8]];
+const T=(x,y,t,a='middle',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="15" font-weight="${w}" fill="currentColor">${t}</text>`;
+const FIG={
+pop:['Heat builds steadily. What you can see stays flat, then jumps.',`<path d="M40 180H330M40 180V20" stroke="currentColor" stroke-width="2" fill="none"/><path d="M40 176L320 50" stroke="var(--act)" stroke-width="4" fill="none"/><path d="M40 178H215C262 178 280 150 300 30" stroke="#e9476b" stroke-width="5" fill="none"/>${T(140,96,'Effort stored')}${T(200,166,'Visible results')}${T(185,202,'Time','middle',400)}`],
+loop:['Leo\'s four o\'clock snack, beat by beat.',['Cue|Homework gets hard','Craving|Wants a break','Response|Goes to the kitchen','Reward|Mind rests'].map((s,i)=>{const[a,b]=s.split('|'),x=i%3?185:5,y=i>1?120:8,xx=[5,185,185,5][i];return `<rect x="${xx}" y="${y}" width="170" height="76" rx="12" fill="${COL[i]}"/><g color="#201b2a">${T(xx+85,y+32,a,'middle',700)}${T(xx+85,y+56,b,'middle',500)}</g>`}).join('')+`<path d="M175 46h8m-5-6 6 6-6 6M270 86v30m-6-7 6 7 6-7M185 158h-8m5-6-6 6 6 6M90 120V90m-6 7 6-7 6 7" stroke="currentColor" stroke-width="3" fill="none"/>`],
+train:['Couple the new habit to one that already runs every day.',['Coffee','Read','Dinner','Walk'].map((s,i)=>`<rect x="${4+i*90}" y="${i%2?72:52}" width="80" height="${i%2?58:78}" rx="10" fill="${i%2?'#ffd02e':'#5cc9f5'}" stroke="currentColor" stroke-width="2.5"/><g color="#201b2a">${T(44+i*90,108,s)}</g>${[24,64].map(o=>`<circle cx="${4+i*90+o-4}" cy="138" r="10" fill="currentColor"/>`).join('')}${i<3?`<path d="M${84+i*90} 118h10" stroke="currentColor" stroke-width="5"/>`:''}`).join('')+`<path d="M0 150H360" stroke="currentColor" stroke-width="3"/>${T(180,30,'Blue: old habits. Yellow: new ones.')}`],
+path:['The official path turns the corner. Feet choose the diagonal.',`<rect width="360" height="205" rx="14" fill="#8fce7c"/><path d="M30 0V175H360" stroke="#d9d5df" stroke-width="30" fill="none"/><path d="M36 20C110 60 220 120 345 168" stroke="#a87846" stroke-width="16" stroke-linecap="round" fill="none"/><g color="#201b2a">${T(130,180,'Paved path','middle',700)}${T(245,82,'Worn by footsteps','middle',700)}</g>`],
+band:['Raise or lower the difficulty to stay in the middle.',[['Too easy: boredom','#5cc9f5'],['About right: keep going','#ffd02e'],['Too hard: discouragement','#ff7a8a']].map(([t,c],i)=>`<rect x="0" y="${130-i*62}" width="360" height="56" rx="10" fill="${c}"/><g color="#201b2a">${T(180,163-i*62,t,'middle',700)}</g>`).join('')]};
+const blk=([k,v])=>({s:`<p class="kind">${v}</p>`,h:`<h3>${v}</h3>`,p:`<p>${v}</p>`,a:`<div class="ana"><h3>Think of it this way</h3><p>${v}</p></div>`,t:`<div class="law"><h3>Try it at home</h3><p>${v}</p></div>`}[k]||(k=='f'?`<figure><svg viewBox="0 0 360 208" role="img" aria-label="${FIG[v][0]}">${FIG[v][1]}</svg><figcaption>${FIG[v][0]}</figcaption></figure>`:k=='q'?`<h3>Talk it over</h3><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<h3>Go deeper</h3><ul class="deep">${v.map(([a,b,c])=>`<li><a href="${b}">${a}</a><br><span class="mute">${c}</span></li>`).join("")}</ul>`));
+$('toc').innerHTML=READ.map((c,i)=>`<li><a href="#read-${i+1}">${c[0]}</a><small>${c[1]}</small></li>`).join('');
+$('chapters').innerHTML=READ.map((c,i)=>{const n=JSON.stringify(c[2]).split(/\s+/).length;return `<article id="read-${i+1}" hidden><p class="mute">Chapter ${i+1}, about ${Math.max(2,Math.round(n/220))} minutes. Goes with <a href="#program">week ${i+1}: ${WEEKS[i][0].toLowerCase()}</a></p><h2>${c[0]}</h2><p class="key">${c[1]}</p>${c[2].map(blk).join('')}<label class="task" for="rd${i}"><input type="checkbox" id="rd${i}" data-r="r${i}" data-lock disabled>I've read this chapter</label><div class="row">${i?`<a class="btn" href="#read-${i}">Previous chapter</a>`:''}${i<7?`<a class="btn on" href="#read-${i+2}">Next: ${READ[i+1][0]}</a>`:`<a class="btn on" href="#program">Go to the program</a>`}</div></article>`}).join('');
+$('chapters').onchange=e=>{if(e.target.dataset.r)put('program',{kind:'program',done:{[e.target.dataset.r]:e.target.checked?1:0}})};
+
 /* storage */
 let S={},ready=false,col=null,raw=null,mode='account',live=false,canSave=true;const q={},LS='habit-program-v1',LM='habit-program-place';
 const OKS='Saved privately to your account.',DEV='Saved on this device only.';
@@ -243,7 +389,7 @@ function clean(d){const o={};for(const[id,x]of Object.entries(obj(d))){if(!x||ty
  if(k=='habit'&&txt(x.name))o[id]={kind:k,...Object.fromEntries(HF.map(([f])=>[f,txt(x[f])])),days:Array.isArray(x.days)?x.days.filter(n=>DOW[n]):[],paused:!!x.paused,at:num(x.at),c:Math.abs(num(x.c)|0)%8,start:day(x.start)?x.start:iso(ago(0)),log:Object.fromEntries(Object.entries(obj(x.log)).filter(([a,v])=>day(a)&&v).map(([a])=>[a,1]))};
  if(k=='review')o[id]={kind:k,date:day(x.date)?x.date:iso(ago(0)),at:num(x.at),...Object.fromEntries(RK.map(f=>[f,txt(x[f])]))};
  if(k=='sheet'&&SHEETS[id.slice(6)])o[id]={kind:k,v:Object.fromEntries(Object.entries(obj(x.v)).filter(([a])=>/^\w{1,12}$/.test(a)).map(([a,v])=>[a,txt(v)]))};
- if(k=='program')o[id]={kind:k,done:Object.fromEntries(Object.entries(obj(x.done)).filter(([a])=>/^w\d\d$/.test(a)).map(([a,v])=>[a,v?1:0]))}}return o}
+ if(k=='program')o[id]={kind:k,done:Object.fromEntries(Object.entries(obj(x.done)).filter(([a])=>/^(w\d\d|r\d)$/.test(a)).map(([a,v])=>[a,v?1:0]))}}return o}
 async function decode(t){const m=t.replace(/\s+/g,'').match(/HABITS([ZJ])\.([A-Za-z0-9+/=]+)/);if(!m)throw 0;let u=un64(m[2]);if(m[1]=='Z')u=await pipe(u,DecompressionStream,'gzip');return clean(JSON.parse(new TextDecoder().decode(u)))}
 $('mk').onclick=async()=>{flush();const n=Object.keys(S).length;if(!n){$('mkn').textContent='There is nothing to back up yet. Add a habit first.';return}
  const c=await encode();$('code').value=c;$('code').hidden=false;try{await navigator.clipboard.writeText(c);$('mkn').textContent='Copied. Paste it somewhere safe now. It covers entries up to this moment, so make a new one from time to time.'}catch{$('code').focus();$('code').select();$('mkn').textContent='Select the whole code below and copy it.'}};
@@ -288,7 +434,7 @@ $('hf').onsubmit=e=>{e.preventDefault();const h=read(),er=$('herr'),bad=!h.name?
  if(cur)put(cur,h);else put('habit-'+Date.now().toString(36),{kind:'habit',...h,at:Date.now(),start:iso(ago(0)),c:habits().length%8,log:{}});$('dlg').close()};
 
 /* program */
-$('weeks').innerHTML=WEEKS.map((w,i)=>`<article class="week"><b><span>Week</span>${i+1}</b><div><h2>${w[0]}</h2><p class="key">${w[1]}</p><p>${w[2]}</p><div class="split"><div><h3>Do this week</h3>${w[3].map((t,j)=>`<label class="task" for="t${i}${j}"><input type="checkbox" id="t${i}${j}" data-t="w${i}${j}" data-lock disabled>${t}</label>`).join('')}<p>${[w[4],...(i==6?['contract','once']:[])].map(s=>`<a href="#sheet-${s}">${SHEETS[s][0]} worksheet</a>`).join('<br>')}${i==7?'<br><a href="#review">Weekly review</a>':''}</p></div><div><h3>Examples</h3><dl>${w[5].map((x,j)=>`<dt>${AREAS[j]}</dt><dd>${x}</dd>`).join('')}</dl></div></div></div></article>`).join('');
+$('weeks').innerHTML=WEEKS.map((w,i)=>`<article class="week"><b><span>Week</span>${i+1}</b><div><h2>${w[0]}</h2><p class="key">${w[1]}</p><p>${w[2]}</p><p><a href="#read-${i+1}">Read the story: ${READ[i][0]}</a></p><div class="split"><div><h3>Do this week</h3>${w[3].map((t,j)=>`<label class="task" for="t${i}${j}"><input type="checkbox" id="t${i}${j}" data-t="w${i}${j}" data-lock disabled>${t}</label>`).join('')}<p>${[w[4],...(i==6?['contract','once']:[])].map(s=>`<a href="#sheet-${s}">${SHEETS[s][0]} worksheet</a>`).join('<br>')}${i==7?'<br><a href="#review">Weekly review</a>':''}</p></div><div><h3>Examples</h3><dl>${w[5].map((x,j)=>`<dt>${AREAS[j]}</dt><dd>${x}</dd>`).join('')}</dl></div></div></div></article>`).join('');
 $('weeks').onchange=e=>{if(e.target.dataset.t)put('program',{kind:'program',done:{[e.target.dataset.t]:e.target.checked?1:0}})};
 
 /* worksheets */
@@ -302,7 +448,7 @@ $('sheets').onclick=async e=>{const k=e.target.dataset.copy;if(!k)return;const g
 
 /* ideas and problems */
 $('laws').innerHTML=LAWS.map(l=>`<div class="law"><small>${l[1]}</small><h3>Make it ${l[0].toLowerCase()}</h3><p>To break it: ${l[2].toLowerCase()}</p></div>`).join('');
-$('idealist').innerHTML=IDEAS.map(i=>`<article class="idea"><h3>${i[0]}</h3><p>${i[1]}</p><p class="mute">Example: ${i[2]}</p></article>`).join('');
+$('idealist').innerHTML=IDEAS.map((i,n)=>`<article class="idea"><h3>${i[0]}</h3><p>${i[1]}</p><p><b>It's like</b> ${LIKE[n][0]}.</p><p class="mute">Example: ${i[2]}</p><p><a href="#read-${LIKE[n][1]}">Read: ${READ[LIKE[n][1]-1][0]}</a></p></article>`).join('');
 $('stucklist').innerHTML=STUCK.map(s=>`<details><summary>${s[0]}</summary><div><p><b>Likely cause:</b> ${s[1]}</p><p class="key">${s[2]}</p><p>What to change: ${s[3].toLowerCase()}. <a href="#sheet-${s[4]}">Open the ${SHEETS[s[4]][0].toLowerCase()} worksheet</a></p></div></details>`).join('');
 const find=(inp,list,none)=>$(inp).oninput=()=>{const v=$(inp).value.toLowerCase().trim();let n=0;for(const e of $(list).children){e.hidden=!e.textContent.toLowerCase().includes(v);n+=!e.hidden}$(none).hidden=n>0};
 find('qi','idealist','noidea');find('qs','stucklist','nostuck');
@@ -321,11 +467,11 @@ function drawPast(){const R=Object.entries(S).filter(([,r])=>r.kind=='review').s
  $('past').innerHTML=R.length?R.map(([id,r])=>`<article class="idea"><h3>${esc(nice(r.date))}</h3>${RF.filter(([k])=>r[k]).map(([k,l])=>`<p><b>${l}</b><br>${esc(r[k]).replace(/\n/g,'<br>')}</p>`).join('')}<p>Difficulty: ${esc(r.level).toLowerCase()}</p><div class="row"><button data-re="${esc(id)}">Edit</button><button data-rd="${esc(id)}">Delete</button></div></article>`).join(''):'<p class="mute">Your saved reviews will collect here, newest first.</p>'}
 
 function draw(){jar();drawHabits();drawPast();
- let n=0;document.querySelectorAll('[data-t]').forEach(e=>{e.checked=!!S.program?.done?.[e.dataset.t];n+=e.checked});$('progress').textContent=n+' of 24 steps done';
+ let n=0;document.querySelectorAll('[data-t]').forEach(e=>{e.checked=!!S.program?.done?.[e.dataset.t];n+=e.checked});document.querySelectorAll('[data-r]').forEach(e=>e.checked=!!S.program?.done?.[e.dataset.r]);$('progress').textContent=n+' of 24 steps done';
  document.querySelectorAll('[data-f]').forEach(e=>{const[k,f]=e.dataset.f.split('|');if(e===document.activeElement||dirty[k]?.[f]!==undefined)return;const v=S['sheet-'+k]?.v?.[f]??'';if(e.value!==v)e.value=v})}
-const V=['today','program','worksheets','ideas','stuck','review','saving'];
-function route(first){const h=location.hash.slice(1),sh=h.startsWith('sheet-')&&$(h),v=sh?'worksheets':V.includes(h)?h:'today';V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+v){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
- if(sh){sh.open=true;sh.scrollIntoView()}else if(first!==true)scrollTo(0,0)}
+const V=['today','program','reading','worksheets','ideas','stuck','review','saving'];
+function route(first){const h=location.hash.slice(1),sh=h.startsWith('sheet-')&&$(h),rd=/^read-[1-8]$/.test(h)?+h[5]:0,v=rd?'reading':sh?'worksheets':V.includes(h)?h:'today';V.forEach(x=>$('v-'+x).hidden=x!=v);READ.forEach((_,i)=>$('read-'+(i+1)).hidden=i!=(rd||1)-1);document.querySelectorAll('#toc a').forEach((a,i)=>i==(rd||1)-1?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));document.querySelectorAll('body>nav a').forEach(a=>{if(a.hash=='#'+v){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
+ if(sh){sh.open=true;sh.scrollIntoView()}else if(rd)$('chapters').scrollIntoView();else if(first!==true)scrollTo(0,0)}
 addEventListener('hashchange',route);route(true);draw();
 /* keep unsaved typing across page updates */
 const hot=window.claude?.hot;

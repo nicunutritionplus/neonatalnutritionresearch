@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>My habit program</title>
+<meta name="claude:search" content="An eight-week habit-building program and study companion to the ideas in Atomic Habits by James Clear. Track daily habits and watch a glass jar fill with marbles, work through weekly steps, fill in worksheets, look up key ideas with everyday examples about health, home, money and learning, find fixes when stuck, and write a weekly review. Entries save to the device or to an account, with a backup code to move them. Bright yellow with a drawn marble jar. Also a habit tracker, workbook or habit journal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19171c);--ink:light-dark(#201b2a,#f3eff6);--soft:light-dark(#f4f1f7,#26232b);--line:light-dark(#d5cfdd,#48424f);--mute:light-dark(#5e566b,#b9b0c4);--sun:light-dark(#ffd02e,#e8b81f);--on:#201b2a;--act:light-dark(#2440d6,#a9b7ff);--onact:light-dark(#fff,#14183a);--warn:light-dark(#ffe1e6,#4a2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:28px}h3{font-size:20px}
+p{margin:.5em 0;max-width:68ch}ul,ol{margin:.5em 0;padding-inline-start:1.3em}li{margin:.25em 0;max-width:68ch}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sun{background:var(--sun);color:var(--on)}
+nav{background:var(--on);overflow-x:auto;display:flex;gap:4px;padding:6px max(5vw,8px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px}
+nav a[aria-current]{background:#ffd02e;color:#201b2a}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid currentColor;background:none;font-weight:600;cursor:pointer}
+button.main{background:var(--act);color:var(--onact);border-color:transparent}
+.sun button.main{background:var(--on);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}.sun :focus-visible{outline-color:#201b2a}nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+input:not([type=checkbox],[type=radio]),textarea,select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:84px;resize:vertical;field-sizing:content}
+label{display:block;font-weight:600}label small,.mute{color:var(--mute);font-weight:400}small{font-size:14px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--act);flex:none;margin:2px 0 0}
+.fields{display:grid;gap:16px;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero svg{width:100%;max-height:430px;display:block}
+.big{font:800 clamp(56px,9vw,96px)/1 Gabarito,sans-serif;display:block}
+.habit{padding:20px 0;border-bottom:1.5px solid var(--line)}
+.habit .top{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:520px;margin:12px 0}
+.days button{padding:4px 0;min-height:56px;border-color:var(--line);font-size:14px;line-height:1.3}
+.days button[aria-pressed=true]{background:var(--c);color:#201b2a;border-color:var(--c)}
+.days .off{border-style:dashed;color:var(--mute)}.days .now{border-color:var(--ink);border-width:2.5px}
+.note{background:var(--warn);border-radius:10px;padding:10px 14px}
+.empty{background:var(--soft);border-radius:16px;padding:24px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.week{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:32px 0;border-bottom:1.5px solid var(--line)}
+.week>b{font:800 72px/1 Gabarito,sans-serif;color:var(--act)}.week>b span{display:block;font:600 16px Figtree,sans-serif;color:var(--mute)}
+.key{font-size:19px;font-weight:600;line-height:1.4}
+.task{display:flex;gap:12px;font-weight:400;padding:8px 0}
+dl{margin:8px 0;display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px}dt{font-weight:700}dd{margin:0}
+details{border-bottom:1.5px solid var(--line)}summary{cursor:pointer;padding:16px 0;font:600 19px/1.3 Gabarito,sans-serif}details>div{padding-bottom:20px}
+.law{border-radius:16px;padding:20px 24px;background:var(--soft)}
+.laws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.idea{padding:16px 0;border-top:1.5px solid var(--line)}
+a{color:var(--act);font-weight:600}
+.days7{display:flex;flex-wrap:wrap;gap:6px}.days7 label{display:flex;gap:6px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+dialog{border:0;border-radius:18px;padding:24px;width:min(640px,calc(100vw - 24px));max-height:90vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:460px;background:var(--on);color:#fff;border:1px solid #fff4;border-radius:12px;padding:10px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;z-index:5}
+[hidden]{display:none!important}
+output{font:800 34px/1.1 Gabarito,sans-serif;display:block}
+input[type=range]{padding:0!important;border:0!important;accent-color:var(--act)}
+@media(max-width:820px){.laws{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero,.split,.week{grid-template-columns:minmax(0,1fr)}.week{gap:8px}.hero{gap:12px}.hero svg{max-height:290px}.laws{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+.law.task{padding:20px;align-items:flex-start}.law:has(input:checked){outline:3px solid var(--act)}
+</style></head><body>
+<nav aria-label="Sections"><a href="#today">Today</a><a href="#program">Program</a><a href="#worksheets">Worksheets</a><a href="#ideas">Key ideas</a><a href="#stuck">I'm stuck</a><a href="#review">Weekly review</a><a href="#saving">Saving and backup</a></nav>
+<main>
+<section id="v-today">
+ <div class="band sun"><div class="in hero"><div>
+  <h1>Drop a marble in the jar each time you show up</h1>
+  <p id="jartext" aria-live="polite"></p>
+  <div class="row"><button class="main" id="add" disabled>Add a habit</button></div>
+  <p><small><span id="status" role="status">Opening your saved habits…</span> <a href="#saving" style="color:inherit">Saving and backup</a></small></p></div>
+  <svg id="jar" viewBox="0 0 400 420" role="img" aria-label="Glass jar filling with one marble per completed habit"></svg></div></div>
+ <div class="band"><div class="in"><h2>Your habits</h2><div id="habits"></div></div></div>
+</section>
+<section id="v-program" hidden><div class="band sun"><div class="in"><h1>Eight weeks, one idea at a time</h1><p>Start with one habit and keep it through all eight weeks. Each week changes how that habit is set up, so it gets easier to repeat.</p><p><b id="progress"></b></p></div></div><div class="band"><div class="in" id="weeks"></div></div></section>
+<section id="v-worksheets" hidden><div class="band sun"><div class="in"><h1>Worksheets</h1><p>Open one and type. Your answers save as you go, and you can copy any sheet as text.</p></div></div><div class="band"><div class="in" id="sheets"></div></div></section>
+<section id="v-ideas" hidden><div class="band sun"><div class="in"><h1>A habit sticks when it is obvious, attractive, easy and satisfying</h1><p>To break a habit, turn each one around.</p></div></div>
+ <div class="band"><div class="in"><div class="laws" id="laws"></div>
+ <h2 style="margin-top:40px">What 1% a day adds up to</h2>
+ <div class="split" style="margin-top:12px"><div><label for="days">Days: <span id="dn">365</span></label><input type="range" id="days" min="1" max="365" value="365"><p class="mute">This is arithmetic, not a forecast. The point is that direction matters more than today's position.</p></div>
+ <div class="row" style="gap:32px"><div><output id="up"></output>1% better daily</div><div><output id="down"></output>1% worse daily</div></div></div>
+ <h2 style="margin-top:40px">Every key idea, with an example</h2><p><label for="qi">Search ideas</label><input id="qi" type="search" placeholder="environment, identity, reward…"></p><div class="split" id="idealist"></div><p id="noidea" hidden>No idea matches that. Try a shorter word.</p></div></div></section>
+<section id="v-stuck" hidden><div class="band sun"><div class="in"><h1>When a habit isn't working, change the setup</h1><p>Find the sentence that sounds like you. Each one has a likely cause and something to do today.</p></div></div><div class="band"><div class="in"><p><label for="qs">Search problems</label><input id="qs" type="search" placeholder="tired, forget, bored, phone…"></p><div id="stucklist"></div><p id="nostuck" hidden>Nothing matches that. Try a shorter word.</p></div></div></section>
+<section id="v-review" hidden><div class="band sun"><div class="in"><h1>Weekly review</h1><p>Ten minutes, once a week. Change one thing, then run it for another week.</p></div></div><div class="band"><div class="in split"><form id="rf"><h2 id="rt">This week</h2><div class="fields" id="rfields"></div><div class="row"><button class="main" id="rsave" disabled>Save review</button><button type="button" id="rcancel" hidden>Cancel editing</button></div></form><div><h2>Past reviews</h2><div id="past"></div></div></div></div></section>
+<section id="v-saving" hidden><div class="band sun"><div class="in"><h1>Choose where your entries live</h1><p id="where"></p></div></div><div class="band"><div class="in">
+<fieldset class="split" style="border:0;padding:0;margin:0"><legend style="padding:0;margin-bottom:12px"><h2>Save my entries</h2></legend>
+<label class="law task" for="m-device"><input type="radio" name="mode" id="m-device" value="device"><span><b>On this device</b><br>They stay in this browser and don't appear on your other devices. Anyone who uses this browser can see them, and clearing browser data deletes them.</span></label>
+<label class="law task" for="m-account"><input type="radio" name="mode" id="m-account" value="account" disabled><span><b>To my account</b><br>They are private to your Claude account and appear wherever you sign in.<br><span class="mute" id="acct">Checking whether your account can save here…</span></span></label></fieldset>
+<div class="note" id="carry" style="margin-top:16px" hidden><p id="carryt"></p><button id="carryb">Copy them here</button></div>
+<div class="split" style="margin-top:40px"><div><h2>Make a backup code</h2><p>The code holds your habits, marbles, worksheets and reviews. Keep it somewhere safe, such as a note or an email to yourself. Anyone who has it can read your entries.</p><button class="main" id="mk" disabled>Make and copy code</button><p id="mkn" class="mute" role="status"></p><textarea id="code" readonly hidden aria-label="Your backup code" style="field-sizing:fixed;height:130px;overflow-wrap:anywhere"></textarea></div>
+<form id="bf"><h2>Restore from a code</h2><p>Paste a code from another device. It adds what is missing and never removes anything you already have here.</p><label for="paste">Backup code<textarea id="paste" spellcheck="false" autocomplete="off" style="field-sizing:fixed;height:130px;overflow-wrap:anywhere"></textarea></label><p class="note" id="berr" role="alert" hidden></p><p><button class="main" id="rs" disabled>Restore entries</button></p></form></div></div></div></section>
+</main>
+<footer class="band" style="background:var(--soft)"><div class="in"><small>An independent study companion, written in its own words, to the ideas in <i>Atomic Habits</i> by James Clear. It isn't affiliated with or endorsed by the author. Read the book for the full stories and evidence.</small></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><form id="hf"><h2 id="dt">Add a habit</h2><div id="presets"><p>Start from an example, or write your own.</p><div class="row" id="pre"></div></div><div class="fields" id="hfields"></div><fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;margin-bottom:6px">Which days?</legend><div class="days7" id="dows"></div></fieldset><label class="task" for="h-paused"><input type="checkbox" id="h-paused">Pause this habit (no reminders about missed days)</label><p class="note" id="herr" hidden></p><div class="row"><button class="main">Save habit</button><button type="button" id="hcancel">Cancel</button><button type="button" id="hdel">Delete habit</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const COL=['#ff7a8a','#5cc9f5','#7ed67a','#ff9f43','#c79bff','#f58ad8','#4fd3b8','#a3b4ff'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+
+const AREAS=['Health','Home','Money','Learning'];
+const WEEKS=[
+['Decide who you are becoming','Pick the kind of person first. Each repetition is then a small vote for that identity.','Goals set a direction, but your daily system decides whether you get there. Early progress is often invisible, so judge the week by repetitions, not results.',['Write one identity sentence','Choose one habit that a person like that would do','Add the habit on the Today page'],'identity',["I am someone who takes care of my body. I put on walking shoes after dinner.", "I am a person who keeps a calm home. I clear one surface each evening.", "I am careful with money. I check my balance every Friday.", "I am a reader. I read one page before bed."]],
+['See what you already do','You can\'t change a habit you don\'t notice. Observe for a few days before judging.','Every habit runs cue, craving, response, reward. Saying an action aloud ("I am opening email again") makes an automatic one visible.',['List a normal day, from waking to sleep','Mark each habit +, = or − for the person you want to be','Say one unhelpful habit out loud when you catch it'],'scorecard',["Glass of water on waking: mark +. Late-night snacking: mark −.", "Dishes left overnight: mark −. Making the bed: mark +.", "Buying things while bored: mark −. Checking the bill before paying: mark +.", "Television with dinner: mark =. Scrolling in bed: mark −."]],
+['Make it obvious','Give the habit a time, a place and an existing habit to follow. Then put the cue where you will see it.','Vague plans fail quietly. Your surroundings prompt you more reliably than motivation does.',['Write an "I will… at… in…" plan','Attach the habit to something you already do daily','Move one object so the cue is in plain sight'],'plan',["After I brush my teeth, I will stretch for one minute. The mat stays unrolled.", "After dinner, I will load the dishwasher before I sit down.", "After I put the groceries away, I will write down what I spent. The notebook lives on the fridge.", "After I pour my morning coffee, I will practice five words of a new language."]],
+['Make it attractive','Pair what you should do with something you enjoy, and spend time with people for whom it is normal.','Anticipation drives action. We also copy the people close to us, the majority, and those we admire.',['Create one pairing of a "need to" with a "want to"','Swap one "I have to" for "I get to"','Find one person or group already doing this habit'],'bundle',["Only listen to a favorite podcast while walking.", "Fold laundry while calling a sibling or friend.", "Do the monthly budget with a good dessert, together if you share costs.", "Join a book club or class where practicing every week is normal."]],
+['Make it easy','Shrink the habit until it takes under two minutes to start. Master showing up, then grow it.','What counts is repetitions, not days elapsed. Remove steps from good habits, and don\'t mistake planning for doing.',['Write the two-minute version','Remove one step of friction the night before','Use only the two-minute version on hard days'],'ladder',["Do two push-ups. Stop there if you like.", "Put away one item in the kitchen.", "Write down one purchase.", "Play one song on the guitar, or do one math problem."]],
+['Make it satisfying','What feels good right away gets repeated. Add a small, immediate reward and never miss twice.','Good habits often pay later, so give yourself a visible win now. A tracker works, as long as the number doesn\'t replace the purpose.',['Choose an immediate reward that fits the identity','Mark the habit right after you do it','Write your plan for the day after a miss'],'reward',["After a walk, enjoy an unhurried shower.", "Light a candle once the kitchen is clean.", "Move the cost of a skipped takeout into a holiday fund.", "Move a paper clip from one cup to another for each page of practice."]],
+['Lock it in and break one bad habit','Make good choices the default and bad ones a nuisance. Turn all four laws around.','One-time actions keep working without willpower. A contract with someone you respect adds an immediate cost to skipping.',['Make one one-time change that pays off repeatedly','Fill in the bad-habit worksheet','Ask someone to be your accountability partner'],'breaker',["Don't keep the snack at home. Buy one when you really want it.", "Charge all phones outside the bedrooms. Buy a simple alarm clock.", "Set up automatic savings, and delete saved cards from shopping sites.", "Take the TV remote's batteries out on school nights. Leave a book on the sofa."]],
+['Keep improving','Work at the edge of your ability, expect boredom and review regularly.','Choose habits that suit your strengths. Once a habit is automatic, attention slips, so reflection is what turns repetition into skill.',['Ask: too easy, about right or too hard? Adjust one notch','Write a weekly review','Decide whether to deepen this habit or add a second'],'fit',["Increase the walk by five minutes, not thirty.", "Once the daily tidy is automatic, add one drawer a week.", "Raise your savings by one percent, then review it in three months.", "Move from one page to one chapter, or from easy songs to a harder one."]]];
+
+const F=(k,l,p,t)=>[k,l,p,t];
+const SHEETS={
+identity:['Identity statement','Week 1',[F('who','The kind of person I want to be','I am someone who…',1),F('why','Why this matters to me','',1),F('proof','Three small actions that would prove it','1.\n2.\n3.',1),F('old','A label I am ready to let go of','"I\'m just not a morning person"')]],
+scorecard:['Habits scorecard','Week 2. Mark + if it supports who you want to be, − if it works against it, = if neutral.','score'],
+plan:['When, where and after what','Week 3',[F('what','I will…','stretch for one minute'),F('when','At this time','7:10 a.m. every day'),F('where','In this place','the living room'),F('after','After I… (a habit I already do)','pour my coffee'),F('cue','The visible cue I will set up','mat unrolled by the sofa',1),F('hide','A distracting cue I will remove from that place','phone goes in a drawer',1)]],
+bundle:['Make it attractive','Week 4',[F('need','Something I need to do',''),F('want','Something I want to do, only while or after doing it',''),F('reframe','"I have to…" becomes "I get to…"','I get to…',1),F('ritual','A short ritual that puts me in the right mood','three slow breaths, then headphones on'),F('people','People or groups where this habit is normal','',1)]],
+ladder:['Two-minute ladder','Week 5. Start on the first step. Climb only when a step feels automatic.',[F('goal','The habit I eventually want','run 5 km'),F('s1','Two-minute version','put on running shoes'),F('s2','Next step','walk for ten minutes'),F('s3','Then','walk 5,000 steps'),F('s4','Then','run for ten minutes'),F('friction','Steps I can remove the night before','',1)]],
+reward:['Reward and recovery','Week 6',[F('now','An immediate reward that fits my identity','',1),F('track','How I will record it, right after what?','after I put my shoes away, I mark the habit'),F('miss','If I miss one day, the next day I will…','do the two-minute version before breakfast',1),F('purpose','What the number is for (so I don\'t just chase it)','',1)]],
+breaker:['Break a bad habit','Week 7. The four laws, turned around.',[F('bad','The habit I want to break',''),F('need','What it gives me (relief, a pause, company)','',1),F('inv','Make it invisible: how I will remove the cue','',1),F('una','Make it unattractive: what I gain by not doing it','',1),F('dif','Make it difficult: steps I will add','',1),F('uns','Make it unsatisfying: who will know if I slip?','',1),F('swap','What I will do instead when the craving comes','',1)]],
+contract:['Habit contract','Week 7',[F('promise','I commit to','',1),F('dates','From and until',''),F('partner','My accountability partner',''),F('check','How and when they will check','a text every Friday'),F('cost','What I will do if I miss without a valid reason','',1),F('excuse','What counts as a valid reason','illness, or a family emergency',1)]],
+once:['One-time actions and commitment devices','Week 7. Do it once, benefit for months.',[F('home','At home','automatic bill pay, water bottle on the desk',1),F('work','At work or school','bag packed the night before, fewer notifications',1),F('body','For sleep, food and movement','blackout curtains, smaller plates',1),F('lock','A choice I can lock in ahead of time','book and pay for the class',1)]],
+fit:['Right habit, right difficulty','Week 8',[F('fun','What feels like fun to me but work to others?','',1),F('flow','When do I lose track of time?','',1),F('easy','What comes more easily to me than to most?','',1),F('mix','Which skills could I combine into something unusual?','',1),F('notch','My habit is too easy, about right or too hard. One notch of change:','',1)]]};
+
+const LAWS=[['Obvious','Cue','Make it invisible'],['Attractive','Craving','Make it unattractive'],['Easy','Response','Make it difficult'],['Satisfying','Reward','Make it unsatisfying']];
+const IDEAS=[
+['Small gains compound','Tiny improvements look trivial today and large over years. So do tiny declines.','Ten pages a day is 3,650 pages in a year.'],
+['The slow start is normal','Results lag behind effort, then seem to arrive at once. Quitting in the flat part wastes stored progress.','Three weeks of strength training may show nothing in the mirror and still be working.'],
+['Systems over goals','Winners and losers often share a goal. The routine is what differs.','"Save for a holiday" is a goal. An automatic transfer every payday is the system.'],
+['Identity first','Change lasts when it moves from outcomes to process to self-image.','"I don\'t smoke" is stronger than "I\'m trying to quit."'],
+['The habit loop','Cue, craving, response, reward. If any part is missing, the habit won\'t repeat.','Phone buzzes, you wonder who it is, you look, you feel relief.'],
+['Habits scorecard','List habits and rate them before trying to change them.','"Wake up =, check phone −, shower =, stretch +."'],
+['Point and call','Naming an action aloud raises it from automatic to conscious.','"I have my keys, wallet and phone" at the door.'],
+['Implementation intention','Decide the time and place in advance.','"I will meditate for one minute at 7 a.m. in the kitchen."'],
+['Habit stacking','Use a current habit as the trigger for a new one. The trigger must be specific and happen as often as the new habit.','"After I sit down on the train, I open my notes."'],
+['One purchase leads to another','Behaviors come in chains, for good or ill. This is the Diderot effect that stacking puts to use.','New running shoes lead to a watch, then a race entry.'],
+['Design the environment','Make the cue for a good habit the most visible thing in the space.','Fruit on the counter, biscuits on a high shelf.'],
+['One space, one use','Mixing contexts mixes habits. Give each activity its own spot, even a chair.','Bed for sleep, table for homework, armchair for reading.'],
+['Self-control is avoidance','Disciplined people mostly meet fewer temptations.','Leave the phone in another room rather than resisting it.'],
+['Temptation bundling','Link an action you need with one you want.','Watch the show only on the exercise bike.'],
+['Borrow a culture','Join a group where your desired behavior is the normal one.','A Saturday running club makes running a social default.'],
+['Reframe the habit','Cravings attach to meaning. Highlight the benefit of the hard thing.','"I get to cook for my family" instead of "I have to make dinner."'],
+['Motion is not action','Planning feels like progress but produces no result by itself.','Comparing ten workout plans is motion. Doing one squat is action.'],
+['Repetitions build habits','Automaticity grows with frequency. There is no magic number of days. One often-cited study found about 66 days on average, with a very wide range.','Twenty short sessions beat two long ones.'],
+['Law of least effort','We drift to whatever takes the least work, so lower the friction of good habits.','Lay out gym clothes the night before.'],
+['Two-minute rule','Scale the start of any habit to under two minutes.','"Read before bed" becomes "read one page."'],
+['Decisive moments','A few small choices each day steer the hours that follow.','Changing into workout clothes at 5:30 decides the evening.'],
+['Commitment devices','Make a choice now that limits your options later.','Ask the waiter to box half the meal before it arrives.'],
+['One-time actions','Some single decisions keep paying off by themselves.','Set up automatic savings once.'],
+['Reward now','Immediate feelings beat distant benefits, so attach a small pleasure to the end.','Transfer $5 to a trip fund each time you skip an impulse buy.'],
+['Track it visibly','A record is a cue, a motivator and a reward in one.','Marbles in a jar, or an X on a calendar.'],
+['Never miss twice','One miss is an accident. Two starts a new pattern.','Skipped Monday? Do five minutes on Tuesday.'],
+['Don\'t worship the number','A measure that becomes the target stops being a good measure.','Counting pages can push you toward easy books.'],
+['Accountability','Knowing someone is watching adds an immediate cost to skipping.','A signed contract with a friend and a $20 forfeit.'],
+['Play to your strengths','Genes and temperament don\'t decide your fate, but they show where effort pays best. Explore first, then commit.','If you hate running, dance or swim.'],
+['The Goldilocks rule','Motivation peaks on tasks just beyond your current ability.','Raise the weight slightly when all sets feel comfortable.'],
+['Fall in love with boredom','The real threat is not failure but boredom. Professionals stick to the schedule anyway.','Practice on dull days too, even if it is one song.'],
+['Habits plus deliberate practice','Automatic can become careless. Review to keep improving.','Record yourself playing or speaking every few months, then listen back.'],
+['Keep identity flexible','Hold tightly to one label and you struggle when life changes. Define yourself by the quality, not the role.','"I build things that help people" survives a job change.']];
+const STUCK=[
+['I keep forgetting','The cue is weak or vague.','Attach it to something you already do every day, and leave a visible object there.','Easy to see','plan'],
+['I have no time','The habit is sized for a good day.','Do the two-minute version now. Decide the time slot later.','Easier','ladder'],
+['My schedule keeps changing','You tied the habit to a clock time.','Tie it to an event that happens every day, such as your first meal or brushing your teeth. Keep one version for busy weeks and one for quieter weeks.','Easy to see','plan'],
+['I\'m too tired by evening','The habit sits at your lowest-energy moment.','Move it earlier, or let the evening version be just the first step. If you\'re badly short of sleep, sleep comes first.','Easier','ladder'],
+['I missed a few days and feel like I failed','All-or-nothing thinking.','Do the smallest version today. The jar keeps every marble you already earned.','More satisfying','reward'],
+['I start strong and then quit','You began too big or changed too much at once.','Keep one habit. Cap it: stop while it still feels easy, for two weeks.','Easier','ladder'],
+['I don\'t see any results','You\'re in the slow stretch before results show.','Count repetitions instead of outcomes, and set a date eight weeks away to judge results.','More satisfying','reward'],
+['I\'m bored with it','The habit became automatic and the challenge vanished.','Raise the difficulty one notch, or vary the place or format. Keep the schedule.','Right difficulty','fit'],
+['I just don\'t feel motivated','You\'re waiting for a feeling. It usually follows starting.','Add a one-minute ritual before it, and pair it with something you enjoy.','More attractive','bundle'],
+['My phone eats the time','The cue is always in reach.','Put it in another room for thirty minutes. Log out of one app. If you must be reachable, allow calls only.','Invisible','breaker'],
+['I keep planning and never start','Motion is standing in for action.','Close the planning tool and do two imperfect minutes.','Easier','ladder'],
+['The people around me don\'t support it','The habit goes against your group\'s norm.','Ask for one specific thing, such as twenty quiet minutes, and find one person already doing it.','More attractive','bundle'],
+['I do it only when someone is watching','There\'s no immediate reward of its own.','Add a small reward, and link the act to your identity sentence.','More satisfying','identity'],
+['I slip into a bad habit when stressed','The habit meets a real need, such as relief.','Name the need, then choose a quick replacement that meets it: a walk, a message to a friend, slow breathing. If stress feels unmanageable or the habit involves a dependence, talk with a professional.','Replace it','breaker'],
+['I\'m tracking too many habits','Tracking became the work.','Pause all but one or two. Track automatically where you can.','Easier','scorecard'],
+['I hit the number but it feels empty','The measure replaced the purpose.','Write what the number is for. Change the measure if it no longer fits.','More satisfying','reward'],
+['It feels like it isn\'t me','The habit clashes with your current self-image.','Look for one past moment when you did act this way. Then add one small vote today.','Identity','identity'],
+['It never gets easier','It may be the wrong form of the habit for you.','Keep the purpose and change the form. Try three versions for a week each.','Right fit','fit']];
+const HF=[['name','What will you do?','Walk for ten minutes'],['identity','What kind of person does this?','I am someone who looks after my body'],['cue','After or when… (time, place or existing habit)','After dinner, from the front door'],['fun','How will you make it attractive?','A podcast I save for this'],['two','Two-minute version for hard days','Put on my shoes'],['reward','Immediate reward','Drop the marble, then a warm shower']];
+const PRE=[
+['Walk',['Walk for ten minutes','I am someone who looks after my body','When I finish dinner','A podcast I save for walks','Put on my shoes','An unhurried shower']],
+['Read',['Read one page','I am a reader','After I get into bed','A book I actually enjoy','Open the book','Mark the page with a favorite bookmark']],
+['Tidy up',['Tidy one room for five minutes','I am someone who keeps a calm home','After the plates are cleared','Favorite music','Put away one thing','Sit down in a tidy room']],
+['Phone away at dinner',['Leave my phone in a drawer during dinner','I am present with the people I live with','When plates go on the table','Everyone shares one good thing','Turn it face down','A calmer evening']],
+['Track spending',['Write down what I spent today','I am careful with money','After I hang up my keys','A nice notebook and pen','Write down one purchase','Watch the savings total grow']],
+['Lights out on time',['Start winding down at 10 p.m.','I am a rested person','After I brush my teeth','A novel I enjoy','Put the phone on its charger','A slow, easy morning']]];
+const RF=[['well','What went well?'],['bad','What didn\'t?'],['learn','What did I learn about my cues, energy or surroundings?'],['vote','Did my week look like the person I want to be?'],['tweak','The one change I will test next week']];
+
+/* storage */
+let S={},ready=false,col=null,raw=null,mode='account',live=false,canSave=true;const q={},LS='habit-program-v1',LM='habit-program-place';
+const OKS='Saved privately to your account.',DEV='Saved on this device only.';
+const say=t=>$('status').textContent=t;
+const lock=v=>{ready=v;for(const i of ['add','rsave','mk','rs'])$(i).disabled=!v;document.querySelectorAll('[data-lock]').forEach(e=>e.disabled=!v)};
+const readDev=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
+const writeDev=()=>{try{localStorage.setItem(LS,JSON.stringify(S));say(DEV)}catch{say('This browser is not keeping data, so entries will be lost when you close the page. Make a backup code first.')}};
+function toast(t,undo){const e=$('toast');e.firstChild.textContent=t;const b=e.lastChild;b.hidden=!undo;b.onclick=()=>{e.hidden=true;undo()};e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,8000)}
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
+function job(id,fn,full){if(mode=='device')return writeDev();
+ const x=q[id]??={n:0,p:Promise.resolve()};x.n++;
+ x.p=x.p.then(async()=>{try{await fn(col.doc(id))}catch(e){if(e?.code=='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));await fn(col.doc(id))}else throw e}}).then(()=>{if(mode=='account')say(OKS)}).catch(e=>{
+  if(full&&e?.code=='invalid_argument'&&canSave){canSave=false;const keep=S;S=combine(readDev(),keep).out;mode='device';try{localStorage.setItem(LM,'device')}catch{}lock(true);writeDev();place();draw();toast('This account can only view the page, so your entries are saved on this device instead.');return}
+  if(!canSave)return;if(mode=='account')say('Your last change was not saved. Check your connection and try it again.');toast(e?.code=='quota_exceeded'?'Storage is full, so that was not saved.':'That change was not saved.')}).finally(()=>{if(!--x.n)apply()})}
+function put(id,patch){if(!ready)return;const had=!!S[id];S={...S,[id]:merge(S[id]||{},patch)};const full=S[id];job(id,d=>had?d.update(patch):d.set(full),!had);draw()}
+function replace(id,doc){S={...S,[id]:doc};job(id,d=>d.set(doc),true);draw()}
+function del(id,what){const old=S[id];const n={...S};delete n[id];S=n;job(id,d=>d.delete());draw();toast(what+' deleted.',()=>replace(id,old))}
+function apply(){if(!raw||mode!='account')return;const n={};for(const d of raw)if(!q[d.id]?.n)n[d.id]=d.data();for(const id in q)if(q[id].n&&S[id])n[id]=S[id];S=n;draw()}
+/* adds what is missing from b to a; for a habit in both, keeps every marble */
+function combine(a,b){const out={...a},ch=[];for(const id in b){const x=a[id],y=b[id];if(!x){out[id]=y;ch.push(id)}else if(y.kind=='habit'){const log={...x.log};let n=0;for(const d in y.log)if(y.log[d]&&!log[d]){log[d]=1;n++}if(n){out[id]={...x,log,start:y.start<x.start?y.start:x.start};ch.push(id)}}}return{out,ch}}
+function bring(b,msg){const old=S,{out,ch}=combine(S,b);if(!ch.length)return toast('Everything in there is already here.');for(const id of ch)replace(id,out[id]);
+ toast(msg,()=>{for(const id of ch)if(old[id])replace(id,old[id]);else{const n={...S};delete n[id];S=n;job(id,d=>d.delete());draw()}})}
+let spare=null;
+function place(){$('m-device').checked=mode=='device';$('m-account').checked=mode=='account';$('m-account').disabled=!live||!canSave;
+ $('where').textContent=mode=='device'?'Right now they are saved on this device.':live?'Right now they are saved to your account.':'Connecting to your account…';
+ $('acct').textContent=!canSave?'You can view this page but not save to your account here.':live?'Available now.':col||mode=='account'?'Connecting…':'Not available in this view. You may need to sign in.';
+ const n=spare&&ready?combine(S,spare).ch.length:0;$('carry').hidden=!n;$('carryt').textContent=n+(n==1?' entry':' entries')+(mode=='device'?' from your account':' from this device')+(n==1?' is':' are')+' missing or out of date here. The originals stay where they are.'}
+function choose(m){if(m==mode)return;flush();spare=S;mode=m;try{localStorage.setItem(LM,m)}catch{}
+ if(m=='device'){S=readDev();lock(true);say(DEV);draw()}else{S={};lock(live);say(OKS);apply()}place()}
+$('m-device').onchange=()=>choose('device');$('m-account').onchange=()=>choose('account');
+$('carryb').onclick=()=>{bring(spare,'Entries copied.');spare=null;place()};
+addEventListener('storage',e=>{if(e.key==LS&&mode=='device'){S=readDev();draw()}});
+function local(why){mode='device';S=readDev();lock(true);say(why||DEV);place();draw()}
+async function boot(){
+ let pref;try{pref=localStorage.getItem(LM)}catch{}
+ if(pref=='device')local();
+ if(!window.claude?.use)return local();
+ const slow=setTimeout(()=>{if(mode=='account')say('Your account can\'t be reached yet. Still trying. You can choose to save on this device instead.')},10000);
+ let db,id;try{db=await claude.use('db');const u=db&&await claude.use('user');id=u&&await u.id()}catch{}
+ if(!db||!id){clearTimeout(slow);if(mode=='account')local(pref=='account'?'Your account isn\'t available here, so entries are saved on this device only.':DEV);place();return}
+ col=db.collection('data/users/'+id);
+ col.onSnapshot(s=>{raw=s.docs;if(!s.metadata.fromCache&&!live){clearTimeout(slow);live=true;if(mode=='account'){lock(true);say(OKS)}}apply();place()},()=>{clearTimeout(slow);live=false;col=null;if(mode=='account'){lock(false);say('The connection to your account was lost. Reopen the page to continue.');draw()}place()})}
+
+/* backup code */
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt());
+const pipe=async(u,T,f)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T(f))).arrayBuffer());
+async function encode(){const u=new TextEncoder().encode(JSON.stringify(S));try{return'HABITSZ.'+b64(await pipe(u,CompressionStream,'gzip'))}catch{return'HABITSJ.'+b64(u)}}
+const txt=v=>typeof v=='string'?v.slice(0,20000):'',day=v=>/^\d{4}-\d\d-\d\d$/.test(v),num=v=>Number.isFinite(v)?v:0,obj=v=>v&&typeof v=='object'?v:{};
+function clean(d){const o={};for(const[id,x]of Object.entries(obj(d))){if(!x||typeof x!='object'||!/^(program|(habit|review|sheet)-[a-z0-9]{1,40})$/.test(id))continue;const k=id.split('-')[0];
+ if(k=='habit'&&txt(x.name))o[id]={kind:k,...Object.fromEntries(HF.map(([f])=>[f,txt(x[f])])),days:Array.isArray(x.days)?x.days.filter(n=>DOW[n]):[],paused:!!x.paused,at:num(x.at),c:Math.abs(num(x.c)|0)%8,start:day(x.start)?x.start:iso(ago(0)),log:Object.fromEntries(Object.entries(obj(x.log)).filter(([a,v])=>day(a)&&v).map(([a])=>[a,1]))};
+ if(k=='review')o[id]={kind:k,date:day(x.date)?x.date:iso(ago(0)),at:num(x.at),...Object.fromEntries(RK.map(f=>[f,txt(x[f])]))};
+ if(k=='sheet'&&SHEETS[id.slice(6)])o[id]={kind:k,v:Object.fromEntries(Object.entries(obj(x.v)).filter(([a])=>/^\w{1,12}$/.test(a)).map(([a,v])=>[a,txt(v)]))};
+ if(k=='program')o[id]={kind:k,done:Object.fromEntries(Object.entries(obj(x.done)).filter(([a])=>/^w\d\d$/.test(a)).map(([a,v])=>[a,v?1:0]))}}return o}
+async function decode(t){const m=t.replace(/\s+/g,'').match(/HABITS([ZJ])\.([A-Za-z0-9+/=]+)/);if(!m)throw 0;let u=un64(m[2]);if(m[1]=='Z')u=await pipe(u,DecompressionStream,'gzip');return clean(JSON.parse(new TextDecoder().decode(u)))}
+$('mk').onclick=async()=>{flush();const n=Object.keys(S).length;if(!n){$('mkn').textContent='There is nothing to back up yet. Add a habit first.';return}
+ const c=await encode();$('code').value=c;$('code').hidden=false;try{await navigator.clipboard.writeText(c);$('mkn').textContent='Copied. Paste it somewhere safe now. It covers entries up to this moment, so make a new one from time to time.'}catch{$('code').focus();$('code').select();$('mkn').textContent='Select the whole code below and copy it.'}};
+$('bf').onsubmit=async e=>{e.preventDefault();const er=$('berr');er.hidden=true;flush();try{const d=await decode($('paste').value);if(!Object.keys(d).length)throw 0;bring(d,'Entries restored.');$('paste').value=''}catch{er.textContent='That code is incomplete or damaged. Copy the whole code, starting with HABITS, and paste it again.';er.hidden=false}};
+
+/* tracker */
+const habits=()=>Object.entries(S).filter(([,h])=>h.kind=='habit').sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+const on=(h,d)=>!h.days?.length||h.days.includes(d.getDay());
+const count=h=>Object.values(h.log||{}).filter(Boolean).length;
+function streak(h){let n=0;for(let i=0;i<1500;i++){const d=ago(i),done=h.log?.[iso(d)];if(done)n++;else if(i&&on(h,d))break;if(iso(d)<h.start&&!done)break}return n}
+function jar(){
+ const all=[];habits().forEach(([,h],i)=>Object.entries(h.log||{}).forEach(([d,v])=>v&&all.push([d,COL[(h.c??i)%8]])));
+ all.sort((a,b)=>a[0]<b[0]?-1:1);const T=all.length,jars=T?Math.floor((T-1)/100):0,now=all.slice(jars*100);
+ let m='',n=0;for(let r=0;n<now.length;r++){const k=r%2?8:9;for(let j=0;j<k&&n<now.length;j++,n++){const x=88+(r%2?14:0)+j*28,y=378-r*24.3;m+=`<circle cx="${x}" cy="${y}" r="13.6" fill="${now[n][1]}"/><path d="M${x-9} ${y+6}a11 11 0 0 0 19-3a14 14 0 0 1-19 3" fill="#201b2a" opacity=".22"/><circle cx="${x-4.5}" cy="${y-5}" r="3.2" fill="#fff" opacity=".85"/>`}}
+ $('jar').innerHTML=`<ellipse cx="212" cy="402" rx="172" ry="13" fill="#201b2a" opacity=".18"/><path d="M104 62h192v26c0 16 46 22 46 62v206c0 26-16 42-42 42H100c-26 0-42-16-42-42V150c0-40 46-46 46-62z" fill="#fff" opacity=".5"/>${m}<path d="M104 62h192v26c0 16 46 22 46 62v206c0 26-16 42-42 42H100c-26 0-42-16-42-42V150c0-40 46-46 46-62z" fill="none" stroke="#201b2a" stroke-width="5"/><path d="M78 160c0-22 18-30 32-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M78 184v70" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="92" y="36" width="216" height="32" rx="9" fill="#e9476b" stroke="#201b2a" stroke-width="5"/><path d="M102 46h196" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>${T?'':'<text x="200" y="250" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="22" font-weight="600" fill="#201b2a">Your first marble</text><text x="200" y="278" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="22" font-weight="600" fill="#201b2a">goes here</text>'}`;
+ $('jartext').innerHTML=T?`<span class="big">${T}</span>${T==1?'marble':'marbles'} so far.${jars?` That is ${jars} full ${jars==1?'jar':'jars'} of 100, plus this one.`:''} Each is a vote for the person you want to be, and a missed day never takes one out.`:'Each marble is a vote for the person you want to be. A missed day never takes one out.'}
+function drawHabits(){
+ const H=habits(),box=$('habits'),f=document.activeElement?.dataset?.k;
+ if(!ready){box.innerHTML='<p class="mute">Your habits will appear here once your saved entries load.</p>';return}
+ if(!H.length){box.innerHTML='<div class="empty" style="margin-top:16px"><h3>Start with one habit that takes two minutes</h3><p>Choose an example or write your own. The form walks you through all four laws. Then follow the <a href="#program">eight-week program</a> with that habit.</p></div>';return}
+ box.innerHTML=H.map(([id,h],i)=>{const c=COL[(h.c??i)%8],t=iso(ago(0));let last=null;for(let k=1;k<8;k++){const d=ago(k);if(iso(d)<h.start)break;if(on(h,d)){last=iso(d);break}}
+  const miss=!h.paused&&last&&!h.log?.[last]&&!h.log?.[t]&&on(h,ago(0)),s=streak(h);
+  return `<article class="habit" style="--c:${c}"><div class="top"><div><h3><span class="dot" style="background:${c}"></span>${esc(h.name)}</h3><div class="mute">${[h.cue,h.identity].filter(Boolean).map(esc).join(' · ')}</div></div><button data-edit="${esc(id)}" data-k="e${esc(id)}" aria-label="Edit ${esc(h.name)}">Edit</button></div>
+  <div class="days">${[6,5,4,3,2,1,0].map(k=>{const d=ago(k),s=iso(d),v=!!h.log?.[s];return `<button data-h="${esc(id)}" data-d="${s}" data-k="${esc(id+s)}" aria-pressed="${v}" class="${on(h,d)?'':'off'} ${k?'':'now'}" aria-label="${esc(h.name)}, ${k?DOW[d.getDay()]+' '+d.getDate():'today'}">${k?DOW[d.getDay()]:'Today'}<br>${v?'Done':d.getDate()}</button>`}).join('')}</div>
+  ${miss?`<p class="note"><b>Don't miss twice.</b> ${h.two?'Today, just do this: '+esc(h.two)+'.':'Do the smallest version today.'}</p>`:''}
+  <div class="mute">${h.paused?'Paused. ':''}${count(h)} ${count(h)==1?'marble':'marbles'}, ${s} in a row${h.reward?'. Reward: '+esc(h.reward):''}</div></article>`}).join('');
+ if(f)[...box.querySelectorAll('[data-k]')].find(e=>e.dataset.k==f)?.focus()}
+$('habits').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit)edit(b.dataset.edit);else if(b.dataset.h){const h=S[b.dataset.h];put(b.dataset.h,{log:{[b.dataset.d]:h.log?.[b.dataset.d]?0:1}})}};
+
+/* editor */
+let cur=null;
+$('hfields').innerHTML=HF.map(([k,l,p])=>`<label for="h-${k}">${l}<input id="h-${k}" placeholder="${esc(p)}" maxlength="200"></label>`).join('');
+$('dows').innerHTML=DOW.map((d,i)=>`<label for="d${i}"><input type="checkbox" id="d${i}">${d}</label>`).join('');
+$('pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+function fill(h){HF.forEach(([k])=>$('h-'+k).value=h[k]||'');DOW.forEach((_,i)=>$('d'+i).checked=!h.days?.length||h.days.includes(i));$('h-paused').checked=!!h.paused}
+const read=()=>({...Object.fromEntries(HF.map(([k])=>[k,$('h-'+k).value.trim()])),days:DOW.map((_,i)=>i).filter(i=>$('d'+i).checked),paused:$('h-paused').checked});
+function edit(id,draft){cur=id;$('dt').textContent=id?'Edit habit':'Add a habit';$('presets').hidden=!!id;$('hdel').hidden=!id;$('herr').hidden=true;fill(draft||(id?S[id]:{}));if(!$('dlg').open)$('dlg').showModal()}
+$('add').onclick=()=>edit(null);$('hcancel').onclick=()=>$('dlg').close();
+$('pre').onclick=e=>{const p=PRE[e.target.dataset.p];if(p)fill({...Object.fromEntries(HF.map(([k],i)=>[k,p[1][i]])),days:p[2]})};
+$('hdel').onclick=()=>{$('dlg').close();del(cur,'Habit')};
+$('hf').onsubmit=e=>{e.preventDefault();const h=read(),er=$('herr'),bad=!h.name?'Write what you will do.':!h.days.length?'Choose at least one day.':!ready?'Your saved habits aren\'t connected, so this can\'t be saved yet.':'';er.textContent=bad;er.hidden=!bad;if(bad)return;
+ if(cur)put(cur,h);else put('habit-'+Date.now().toString(36),{kind:'habit',...h,at:Date.now(),start:iso(ago(0)),c:habits().length%8,log:{}});$('dlg').close()};
+
+/* program */
+$('weeks').innerHTML=WEEKS.map((w,i)=>`<article class="week"><b><span>Week</span>${i+1}</b><div><h2>${w[0]}</h2><p class="key">${w[1]}</p><p>${w[2]}</p><div class="split"><div><h3>Do this week</h3>${w[3].map((t,j)=>`<label class="task" for="t${i}${j}"><input type="checkbox" id="t${i}${j}" data-t="w${i}${j}" data-lock disabled>${t}</label>`).join('')}<p>${[w[4],...(i==6?['contract','once']:[])].map(s=>`<a href="#sheet-${s}">${SHEETS[s][0]} worksheet</a>`).join('<br>')}${i==7?'<br><a href="#review">Weekly review</a>':''}</p></div><div><h3>Examples</h3><dl>${w[5].map((x,j)=>`<dt>${AREAS[j]}</dt><dd>${x}</dd>`).join('')}</dl></div></div></div></article>`).join('');
+$('weeks').onchange=e=>{if(e.target.dataset.t)put('program',{kind:'program',done:{[e.target.dataset.t]:e.target.checked?1:0}})};
+
+/* worksheets */
+const fieldsOf=k=>SHEETS[k][2]=='score'?Array.from({length:14},(_,i)=>i):SHEETS[k][2];
+$('sheets').innerHTML=Object.entries(SHEETS).map(([k,s])=>`<details id="sheet-${k}"><summary>${s[0]}</summary><div><p class="mute">${s[1]}</p><div class="fields">${s[2]=='score'?fieldsOf(k).map(i=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px"><input id="f-${k}-h${i}" data-f="${k}|h${i}" data-lock disabled aria-label="Habit ${i+1}" placeholder="${['Wake up','Check phone','Make coffee'][i]||''}"><select id="f-${k}-r${i}" data-f="${k}|r${i}" data-lock disabled aria-label="Rating for habit ${i+1}"><option value=""></option><option>+</option><option>=</option><option>−</option></select></div>`).join(''):s[2].map(([f,l,p,t])=>`<label for="f-${k}-${f}">${esc(l)}${t?`<textarea id="f-${k}-${f}" data-f="${k}|${f}" data-lock disabled placeholder="${esc(p)}"></textarea>`:`<input id="f-${k}-${f}" data-f="${k}|${f}" data-lock disabled placeholder="${esc(p)}">`}</label>`).join('')}</div><button data-copy="${k}">Copy as text</button></div></details>`).join('');
+const dirty={};let ft;
+function flush(){clearTimeout(ft);for(const k in dirty){const v=dirty[k];delete dirty[k];put('sheet-'+k,{kind:'sheet',v})}}
+$('sheets').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const[k,n]=f.split('|');(dirty[k]??={})[n]=e.target.value;clearTimeout(ft);ft=setTimeout(flush,700)});
+$('sheets').addEventListener('change',flush);addEventListener('visibilitychange',flush);addEventListener('pagehide',flush);
+$('sheets').onclick=async e=>{const k=e.target.dataset.copy;if(!k)return;const g=n=>$('f-'+k+'-'+n).value;const t=SHEETS[k][0]+'\n\n'+(SHEETS[k][2]=='score'?fieldsOf(k).filter(i=>g('h'+i)).map(i=>(g('r'+i)||' ')+' '+g('h'+i)).join('\n'):SHEETS[k][2].map(([f,l])=>l+'\n'+(g(f)||'____')).join('\n\n'));try{await navigator.clipboard.writeText(t);toast('Copied.')}catch{toast('Copying was blocked. Select the text and copy it by hand.')}};
+
+/* ideas and problems */
+$('laws').innerHTML=LAWS.map(l=>`<div class="law"><small>${l[1]}</small><h3>Make it ${l[0].toLowerCase()}</h3><p>To break it: ${l[2].toLowerCase()}</p></div>`).join('');
+$('idealist').innerHTML=IDEAS.map(i=>`<article class="idea"><h3>${i[0]}</h3><p>${i[1]}</p><p class="mute">Example: ${i[2]}</p></article>`).join('');
+$('stucklist').innerHTML=STUCK.map(s=>`<details><summary>${s[0]}</summary><div><p><b>Likely cause:</b> ${s[1]}</p><p class="key">${s[2]}</p><p>What to change: ${s[3].toLowerCase()}. <a href="#sheet-${s[4]}">Open the ${SHEETS[s[4]][0].toLowerCase()} worksheet</a></p></div></details>`).join('');
+const find=(inp,list,none)=>$(inp).oninput=()=>{const v=$(inp).value.toLowerCase().trim();let n=0;for(const e of $(list).children){e.hidden=!e.textContent.toLowerCase().includes(v);n+=!e.hidden}$(none).hidden=n>0};
+find('qi','idealist','noidea');find('qs','stucklist','nostuck');
+const grow=()=>{const n=+$('days').value;$('dn').textContent=n;$('up').textContent=(1.01**n).toFixed(2)+'×';$('down').textContent=(.99**n).toFixed(2)+'×'};$('days').oninput=grow;grow();
+
+/* review */
+let rid=null;
+$('rfields').innerHTML=RF.map(([k,l])=>`<label for="r-${k}">${l}<textarea id="r-${k}"></textarea></label>`).join('')+'<label for="r-level">How hard was the habit?<select id="r-level"><option>About right</option><option>Too easy</option><option>Too hard</option></select></label>';
+const RK=[...RF.map(r=>r[0]),'level'];
+function rset(v,id){rid=id||null;RK.forEach(k=>$('r-'+k).value=v[k]||(k=='level'?'About right':''));$('rt').textContent=id&&S[id]?'Editing '+nice(S[id].date):'This week';$('rcancel').hidden=!id}
+const rget=()=>Object.fromEntries(RK.map(k=>[k,$('r-'+k).value.trim()]));
+$('rf').onsubmit=e=>{e.preventDefault();if(!ready)return;const v=rget();if(!RF.some(([k])=>v[k]))return toast('Write at least one answer first.');put(rid||'review-'+Date.now().toString(36),{kind:'review',date:rid?S[rid]?.date||iso(ago(0)):iso(ago(0)),at:rid?S[rid]?.at||Date.now():Date.now(),...v});rset({});toast('Review saved.')};
+$('rcancel').onclick=()=>rset({});
+$('past').onclick=e=>{const{re,rd}=e.target.dataset;if(re){rset(S[re],re);$('r-well').focus()}if(rd){if(rid==rd)rset({});del(rd,'Review')}};
+function drawPast(){const R=Object.entries(S).filter(([,r])=>r.kind=='review').sort((a,b)=>b[1].at-a[1].at);
+ $('past').innerHTML=R.length?R.map(([id,r])=>`<article class="idea"><h3>${esc(nice(r.date))}</h3>${RF.filter(([k])=>r[k]).map(([k,l])=>`<p><b>${l}</b><br>${esc(r[k]).replace(/\n/g,'<br>')}</p>`).join('')}<p>Difficulty: ${esc(r.level).toLowerCase()}</p><div class="row"><button data-re="${esc(id)}">Edit</button><button data-rd="${esc(id)}">Delete</button></div></article>`).join(''):'<p class="mute">Your saved reviews will collect here, newest first.</p>'}
+
+function draw(){jar();drawHabits();drawPast();
+ let n=0;document.querySelectorAll('[data-t]').forEach(e=>{e.checked=!!S.program?.done?.[e.dataset.t];n+=e.checked});$('progress').textContent=n+' of 24 steps done';
+ document.querySelectorAll('[data-f]').forEach(e=>{const[k,f]=e.dataset.f.split('|');if(e===document.activeElement||dirty[k]?.[f]!==undefined)return;const v=S['sheet-'+k]?.v?.[f]??'';if(e.value!==v)e.value=v})}
+const V=['today','program','worksheets','ideas','stuck','review','saving'];
+function route(first){const h=location.hash.slice(1),sh=h.startsWith('sheet-')&&$(h),v=sh?'worksheets':V.includes(h)?h:'today';V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+v){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
+ if(sh){sh.open=true;sh.scrollIntoView()}else if(first!==true)scrollTo(0,0)}
+addEventListener('hashchange',route);route(true);draw();
+/* keep unsaved typing across page updates */
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({h:$('dlg').open?{id:cur,v:read()}:null,r:{id:rid,v:rget()},p:$('paste').value}));
+const back=d=>{if(d?.p)$('paste').value=d.p;if(d?.r?.v)rset(d.r.v,d.r.id);if(d?.h)edit(d.h.id,d.h.v)};
+hot?.ready?hot.ready(back):back(hot?.data);
+boot();
+}
+</script></body></html>

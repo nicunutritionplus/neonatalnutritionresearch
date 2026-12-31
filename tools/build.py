@@ -147,6 +147,8 @@ def load_fragment(name):
 
 
 # ---------------------------------------------------------------- components
+ANALYTICS = ('<script data-goatcounter="https://neonatalnutritionresearch.goatcounter.com/count" '
+             'async src="https://gc.zgo.at/count.js"></script>\n')
 X_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 '
           '8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 '
           '17.52h1.833L7.084 4.126H5.117z"/></svg>')
@@ -240,7 +242,7 @@ def page(meta, body, path):
         + header(path, root)
         + f'\n<main id="main">\n{body}\n</main>\n'
         + footer(root)
-        + f'\n<script src="{root}assets/js/site.js?v={JS_V}" defer></script>\n</body>\n</html>\n'
+        + f'\n<script src="{root}assets/js/site.js?v={JS_V}" defer></script>\n{"" if path else ANALYTICS}</body>\n</html>\n'
     )
     return add_dimensions(document)
 
@@ -330,9 +332,10 @@ def build_post(index):
 def studies_active():
     out = []
     for s in STUDIES["active"]:
+        cls = "status" if s["status"] == "Recruiting" else "status status--active"
         out.append(
             f'<article class="study card"><div class="study__head"><h2 class="study__title">{esc(s["title"])}</h2>'
-            f'<span class="status"><span class="sr-only">Status: </span>{esc(s["status"])}</span></div>'
+            f'<span class="{cls}"><span class="sr-only">Status: </span>{esc(s["status"])}</span></div>'
             f'<p class="study__eligible"><strong>Eligible infants:</strong> {esc(s["eligible"])}</p>'
             f'<p>{s["description"]}</p>'
             f'<a class="more-link" href="{esc(s["url"], quote=True)}" target="_blank" rel="noopener">{esc(s["linkLabel"])}</a></article>'
@@ -481,7 +484,7 @@ def clean():
 def build_pages():
     for name in PAGES:
         meta, body = load_fragment(name)
-        path = meta["path"]
+        path = meta["path"].lstrip("/")  # home uses "/" because GitHub Pages' Jekyll crashes on an empty path
         root = root_for(path)
         replacements = {
             "{{news}}": news_section(root),

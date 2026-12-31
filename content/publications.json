@@ -74,18 +74,6 @@
         "year": 2021
       },
       {
-        "authors": "Travers CP, Wang T, Salas AA, Schofield E, Dills M, Laney D, Yee A, Bhatia A, Winter L, Ambalavanan N, Carlo WA.",
-        "title": "Higher or usual volume feedings in very preterm infants: a randomized clinical trial",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/32464224/",
-        "source": "Journal of Pediatrics 2020 Sep;224:66-71.",
-        "freeArticle": false,
-        "videoAbstract": null,
-        "tags": [
-          "Growth"
-        ],
-        "year": 2020
-      },
-      {
         "authors": "Salas AA, Jerome ML, Chandler-Laney P, Carlo AA, Ambalavanan N.",
         "title": "Serial assessment of body fat and fat-free mass accretion in very preterm infants: a randomized trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32634820/",
@@ -95,6 +83,18 @@
         "tags": [
           "Growth",
           "Body Composition"
+        ],
+        "year": 2020
+      },
+      {
+        "authors": "Travers CP, Wang T, Salas AA, Schofield E, Dills M, Laney D, Yee A, Bhatia A, Winter L, Ambalavanan N, Carlo WA.",
+        "title": "Higher or usual volume feedings in very preterm infants: a randomized clinical trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32464224/",
+        "source": "Journal of Pediatrics 2020 Sep;224:66-71.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [
+          "Growth"
         ],
         "year": 2020
       },
@@ -142,6 +142,33 @@
     "id": "secondary-analyses-of-randomized-clinical-trials",
     "title": "Secondary analyses of randomized clinical trials",
     "items": [
+      {
+        "authors": "Salas AA, Taparli O, Jeffcoat S, Brown T, Argent T, Schuyler A.",
+        "title": "Neurodevelopmental outcomes after randomization to early human milk fortification in infants born extremely preterm",
+        "url": "https://doi.org/10.1038/s41390-026-05705-x",
+        "source": "Pediatr Res. 2026 Dec 11.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [
+          "Human milk",
+          "Growth",
+          "Neurodevelopment"
+        ],
+        "year": 2026
+      },
+      {
+        "authors": "Strobel KM, Jaspan HB, Gibbons SM, Salas AA.",
+        "title": "Microbial Interactions with Protein Intake and Preterm Infant Body Composition: Secondary Analysis of a Randomized Trial",
+        "url": "https://doi.org/10.1016/j.tjnut.2026.101723",
+        "source": "J Nutr. 2026 Sep;156(9):101723.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [
+          "Body Composition",
+          "Gut microbiome"
+        ],
+        "year": 2026
+      },
       {
         "authors": "Salas AA, Stewart CJ, Young GR.",
         "title": "Early gut microbiome composition of very preterm infants randomised to receive human milk volumes of 60 ml/kg/day or more within the first 36 hours after birth",
@@ -196,19 +223,6 @@
         "year": 2023
       },
       {
-        "authors": "Salas AA, Willis KA, Carlo WA, Yi N, Zhang L, Van Der Pol WJ, Younge NE, Lefkowitz EJ, Lal CV.",
-        "title": "The gut microbiome of extremely preterm infants randomized to the early progression of enteral feeding",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34775476/",
-        "source": "Pediatr Res. 2022",
-        "freeArticle": true,
-        "videoAbstract": null,
-        "tags": [
-          "Human milk",
-          "Gut microbiome"
-        ],
-        "year": 2022
-      },
-      {
         "authors": "Aristizabal N, Holder MP, Durham L, Ashraf AP, Taylor S, Salas AA.",
         "title": "Safety and efficacy of early vitamin D supplementation in critically ill extremely preterm infants: an ancillary study of a randomized trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35728797/",
@@ -218,6 +232,19 @@
         "tags": [
           "Growth",
           "Respiratory outcomes"
+        ],
+        "year": 2022
+      },
+      {
+        "authors": "Salas AA, Willis KA, Carlo WA, Yi N, Zhang L, Van Der Pol WJ, Younge NE, Lefkowitz EJ, Lal CV.",
+        "title": "The gut microbiome of extremely preterm infants randomized to the early progression of enteral feeding",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34775476/",
+        "source": "Pediatr Res. 2022",
+        "freeArticle": true,
+        "videoAbstract": null,
+        "tags": [
+          "Human milk",
+          "Gut microbiome"
         ],
         "year": 2022
       },
@@ -253,6 +280,16 @@
     "id": "multicenter-observational-studies",
     "title": "Multicenter, observational studies",
     "items": [
+      {
+        "authors": "Salas AA, Wiener LE, Trotta M, Valcarce V, Romero-Lopez M, Ortigoza EB, Fu TT, McNelis K, Poindexter B, Carlo WA; Eunice Kennedy Shriver National Institute of Child Health and Human Development Neonatal Research Network.",
+        "title": "Time to Full Enteral Feeds and Late-Onset Sepsis in Extremely Preterm Infants",
+        "url": "https://doi.org/10.1001/jamanetworkopen.2025.43940",
+        "source": "JAMA Netw Open. 2025 Nov 3;8(11):e2543940.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [],
+        "year": 2025
+      },
       {
         "authors": "Salas AA, Binder C, Wiechers C, Gsöellpointner M, Haiden N, Fusch C, Rochow N.",
         "title": "Association between Growth Trajectories and Body Composition Outcomes in Very Preterm Infants: A Cohort Study",
@@ -335,6 +372,31 @@
     "id": "single-center-observational-studies",
     "title": "Single center, observational studies",
     "items": [
+      {
+        "authors": "Gunawan E, Molleti M, Salas AA.",
+        "title": "Early body composition outcomes of infants born very preterm and receiving high volume, human milk feedings (≥170 mL/kg/day) before postnatal day 14",
+        "url": "https://doi.org/10.1038/s41372-025-02469-w",
+        "source": "J Perinatol. 2026 Mar;46(3):467-469.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [
+          "Human milk",
+          "Body Composition"
+        ],
+        "year": 2026
+      },
+      {
+        "authors": "Gunawan E, Jain VG, Hardy S, Irvin MR, Salas AA.",
+        "title": "Histologic chorioamnionitis and fat mass accretion in infants born preterm",
+        "url": "https://doi.org/10.1038/s41390-025-04413-2",
+        "source": "Pediatr Res. 2026 Mar;99(4):1443-1450.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [
+          "Body Composition"
+        ],
+        "year": 2026
+      },
       {
         "authors": "Gentle SJ, Shukla VV, Cooley A, Ambalavanan N, Carlo WA, Taylor SN, Salas AA.",
         "title": "Feeding Dynamics in Very Preterm Infants with Delayed Oral Feeding Attainment",
@@ -445,6 +507,26 @@
     "id": "reviews-commentaries",
     "title": "Reviews / commentaries",
     "items": [
+      {
+        "authors": "Romero-Lopez M, Salas AA.",
+        "title": "Enteral nutrition in neonates: current evidence from clinical trials and evolving strategies",
+        "url": "https://doi.org/10.1016/j.semperi.2026.152236",
+        "source": "Semin Perinatol. 2026 Jun;50(4):152236.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [],
+        "year": 2026
+      },
+      {
+        "authors": "Salas AA, Barbian ME.",
+        "title": "In the modern era of human milk-based feeding, is the greater risk to extremely preterm infants feeding too early or feeding too little?",
+        "url": "https://doi.org/10.1038/s41390-026-05118-w",
+        "source": "Pediatr Res. 2026 May 15.",
+        "freeArticle": false,
+        "videoAbstract": null,
+        "tags": [],
+        "year": 2026
+      },
       {
         "authors": "Salas AA, Ojha S.",
         "title": "Exclusive enteral nutrition in preterm infants: How early is too early?",
